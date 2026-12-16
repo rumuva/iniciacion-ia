@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:08.109
+Bienvenido o bienvenida a la Unidad 6: Iniciación a la IA en hojas de cálculo y documentos.
+
+2
+00:00:08.559 --> 00:00:17.319
+En cuanto la gente empieza a usar asistentes de texto, suele pedirles que sumen gastos o calculen porcentajes directamente dentro del chat.
+
+3
+00:00:17.319 --> 00:00:26.394
+Y ahí aparece una trampa clásica: los modelos de lenguaje están diseñados para predecir palabras, no para sustituir a una calculadora o a Excel.
+
+4
+00:00:26.394 --> 00:00:31.247
+A veces aciertan la suma y otras veces fallan por unos céntimos sin avisarte.
+
+5
+00:00:31.697 --> 00:00:39.587
+Por eso en esta unidad vamos a usar la inteligencia artificial de la forma inteligente y segura en hojas de cálculo y documentos.
+
+6
+00:00:39.587 --> 00:00:52.859
+Primero veremos cómo ordenar listas desordenadas en tablas limpias con una fila por registro y una columna por dato, sin mezclar texto y moneda en la misma celda para que tu hoja de cálculo pueda trabajar sin errores.
+
+7
+00:00:53.309 --> 00:01:10.300
+Segundo, en lugar de pedir al chat que haga la cuenta, le pediremos que nos escriba la fórmula exacta para Excel o LibreOffice Calc —y que nos explique qué hace cada parte— para comprobar siempre sumas, medias y porcentajes directamente en nuestra hoja local.
+
+8
+00:01:10.300 --> 00:01:26.045
+Tercero, aprenderás a convertir notas sueltas de una reunión o de un presupuesto en un informe claro y en el guion breve de una presentación, asegurando que las cifras del texto coinciden al cien por cien con los totales reales de la tabla.
+
+9
+00:01:26.495 --> 00:01:36.565
+En la demostración guiada ordenaremos una lista ficticia de gastos de un taller de barrio, aplicaremos fórmulas verificadas y prepararemos su resumen final sin descuadres.
+
+10
+00:01:37.015 --> 00:01:44.696
+Recuerda siempre: la IA te ayuda a estructurar y redactar; la hoja de cálculo verifica cada número.
+
+11
+00:01:44.696 --> 00:01:46.636
+Nos vemos en la Unidad 7.

@@ -1,0 +1,364 @@
+(() => {
+  'use strict';
+
+  /**
+   * Configuración de videoclases para Iniciación a la Inteligencia Artificial (RM-IA-12).
+   * Admite vídeo local optimizado (`assets/video/*.mp4` + `subtitulos: 'assets/video/*.vtt'`),
+   * Bunny Stream (`https://iframe.mediadelivery.net/embed/...`) o Vimeo (`https://player.vimeo.com/video/...`).
+   * Mientras `url` esté vacío (''), la unidad no muestra ningún reproductor roto.
+   * Para previsualizar el diseño antes de publicar cada unidad, añade `?preview_video=1` a la URL.
+   */
+  const VIDEOS = {
+    INTRO: {
+      url: 'assets/video/00-bienvenida.mp4?v=ruben1',
+      subtitulos: 'assets/video/00-bienvenida.vtt?v=ruben1',
+      poster: 'assets/portada.jpg',
+      titulo: 'Bienvenida al curso: cómo aprender IA paso a paso y con criterio',
+      duracion: '1 min 27 s',
+      resumen: 'Presentación del itinerario de 10 unidades, enfoque práctico sin tecnicismos y reglas básicas de verificación y privacidad.',
+      capitulos: [
+        '00:00 · Bienvenida al curso',
+        '00:19 · Recorrido por las 10 unidades',
+        '00:50 · Criterio humano y privacidad',
+        '01:08 · Metodología y cómo empezar'
+      ]
+    },
+    U01: {
+      url: 'assets/video/u01.mp4?v=ruben1',
+      subtitulos: 'assets/video/u01.vtt?v=ruben1',
+      poster: 'assets/portada.jpg',
+      titulo: 'Qué es la inteligencia artificial y dónde la usamos hoy',
+      duracion: '2 min 34 s',
+      resumen: 'Analizamos 5 casos cotidianos, detectamos una salida inventada y aplicamos los 3 criterios: objetivo claro, revisión humana y privacidad.',
+      capitulos: [
+        '00:00 · Bienvenida y uso cotidiano',
+        '00:41 · Reglas, patrones e IA generativa',
+        '01:06 · Esquema y demostración',
+        '02:09 · Reglas de oro y práctica'
+      ]
+    },
+    U02: {
+      url: 'assets/video/u02.mp4?v=ruben1',
+      subtitulos: 'assets/video/u02.vtt?v=ruben1',
+      poster: 'assets/portada.jpg',
+      titulo: 'Primeros pasos con asistentes conversacionales',
+      duracion: '2 min 07 s',
+      resumen: 'Recorremos una sesión completa desde cero y aplicamos 4 comprobaciones rápidas para detectar respuestas imprecisas o inventadas.',
+      capitulos: [
+        '00:00 · Superar la pantalla inicial',
+        '00:23 · Interfaz, hilos y privacidad',
+        '00:47 · Esquema y consulta clara',
+        '01:27 · Detectar errores y cierre'
+      ]
+    },
+    U03: {
+      url: 'assets/video/u03.mp4?v=ruben1',
+      subtitulos: 'assets/video/u03.vtt?v=ruben1',
+      poster: 'assets/portada.jpg',
+      titulo: 'Cómo pedir bien: iniciación a las instrucciones claras',
+      duracion: '2 min 19 s',
+      resumen: 'Partimos de una petición normalita y en solo dos turnos de ajuste la dejamos lista como plantilla reutilizable.',
+      capitulos: [
+        '00:00 · Adiós al mito del prompt mágico',
+        '00:30 · Las 4 piezas de una petición',
+        '00:53 · Esquema y mejora en dos turnos',
+        '01:41 · Tu plantilla y práctica'
+      ]
+    },
+    U04: {
+      url: 'assets/video/u04.mp4?v=ruben1',
+      subtitulos: 'assets/video/u04.vtt?v=ruben1',
+      poster: 'assets/portada.jpg',
+      titulo: 'Redacción, resumen y comunicación cotidiana con IA',
+      duracion: '2 min 03 s',
+      resumen: 'Transformamos una circular administrativa ficticia en un resumen fiable y un aviso claro para vecinos sin datos personales.',
+      capitulos: [
+        '00:00 · Ahorrar tiempo al leer y redactar',
+        '00:22 · Resúmenes y adaptación de tono',
+        '00:51 · Esquema y corrección explicada',
+        '01:40 · Caso guiado y práctica'
+      ]
+    },
+    U05: {
+      url: 'assets/video/u05.mp4?v=ruben1',
+      subtitulos: 'assets/video/u05.vtt?v=ruben1',
+      poster: 'assets/portada.jpg',
+      titulo: 'Organización personal, estudio y aprendizaje desde cero',
+      duracion: '1 min 49 s',
+      resumen: 'Organizamos una semana realista de estudio y activamos el modo tutor paso a paso para comprender conceptos desde cero.',
+      capitulos: [
+        '00:00 · Estudiar sin copiar respuestas',
+        '00:26 · Agenda realista y modo tutor',
+        '00:34 · Esquema, fichas e idiomas',
+        '01:17 · Demostración y práctica'
+      ]
+    },
+    U06: {
+      url: 'assets/video/u06.mp4?v=ruben1',
+      subtitulos: 'assets/video/u06.vtt?v=ruben1',
+      poster: 'assets/portada.jpg',
+      titulo: 'Iniciación a la IA en hojas de cálculo y documentos',
+      duracion: '1 min 48 s',
+      resumen: 'Ordenamos una lista ficticia de gastos de un taller de barrio, aplicamos fórmulas verificadas y redactamos el informe final sin descuadres.',
+      capitulos: [
+        '00:00 · Por qué no calcular en el chat',
+        '00:32 · Tablas limpias y fórmulas',
+        '00:53 · Esquema e informe verificado',
+        '01:26 · Regla cifra a cifra'
+      ]
+    },
+    U07: {
+      url: 'assets/video/u07.mp4?v=ruben1',
+      subtitulos: 'assets/video/u07.vtt?v=ruben1',
+      poster: 'assets/portada.jpg',
+      titulo: 'Iniciación a la IA con imágenes, audio y vídeo',
+      duracion: '2 min 06 s',
+      resumen: 'Preparamos una descripción visual limpia, depuramos una transcripción, escribimos texto alternativo y verificamos atribución de licencias.',
+      capitulos: [
+        '00:00 · Del texto al universo audiovisual',
+        '00:30 · Bocetos visuales y accesibilidad',
+        '01:01 · Esquema, detección y licencias',
+        '01:39 · Demostración y práctica'
+      ]
+    },
+    U08: {
+      url: 'assets/video/u08.mp4?v=ruben1',
+      subtitulos: 'assets/video/u08.vtt?v=ruben1',
+      poster: 'assets/portada.jpg',
+      titulo: 'Búsqueda de empleo y mejora profesional con IA',
+      duracion: '1 min 57 s',
+      resumen: 'Recorremos el proceso completo con el perfil ficticio Candidatura B: análisis de oferta, CV adaptado, carta y ensayo de entrevista.',
+      capitulos: [
+        '00:00 · Búsqueda honesta y con criterio',
+        '00:34 · Analizar ofertas y adaptar CV',
+        '00:54 · Esquema y ensayo de entrevista',
+        '01:27 · Plan semanal y práctica'
+      ]
+    },
+    U09: {
+      url: 'assets/video/u09.mp4?v=ruben1',
+      subtitulos: 'assets/video/u09.vtt?v=ruben1',
+      poster: 'assets/portada.jpg',
+      titulo: 'Privacidad, seguridad digital y uso responsable',
+      duracion: '2 min 07 s',
+      resumen: 'Aplicamos las cuatro barreras de seguridad y responsabilidad sobre cuatro situaciones cotidianas y laborales.',
+      capitulos: [
+        '00:00 · Privacidad antes de escribir',
+        '00:23 · Casos sintéticos y sesgos',
+        '00:55 · Esquema y freno a engaños',
+        '01:44 · Las 4 barreras en práctica'
+      ]
+    },
+    U10: {
+      url: 'assets/video/u10.mp4?v=ruben1',
+      subtitulos: 'assets/video/u10.vtt?v=ruben1',
+      poster: 'assets/portada.jpg',
+      titulo: 'Proyecto práctico inicial de integración',
+      duracion: '2 min 01 s',
+      resumen: 'Seguimos el caso completo Kit organizativo para taller vecinal de lectura, de la ficha inicial a la entrega comprobada.',
+      capitulos: [
+        '00:00 · Unir todo lo aprendido',
+        '00:30 · Los 4 pasos del proyecto',
+        '00:37 · Esquema y kit organizativo',
+        '01:32 · Revisión y evaluación final'
+      ]
+    }
+  };
+
+  const isLocalVideo = (raw) => {
+    const val = String(raw || '').trim();
+    return /^assets\/video\/[a-z0-9._-]+\.mp4(?:\?v=[a-z0-9._-]+)?$/i.test(val) && !val.includes('..');
+  };
+
+  const isLocalVtt = (raw) => {
+    const val = String(raw || '').trim();
+    return /^assets\/video\/[a-z0-9._-]+\.vtt(?:\?v=[a-z0-9._-]+)?$/i.test(val) && !val.includes('..');
+  };
+
+  const isLocalPoster = (raw) => {
+    const val = String(raw || '').trim();
+    return /^assets\/[a-z0-9._/-]+\.(?:jpg|jpeg|png|webp)$/i.test(val) && !val.includes('..');
+  };
+
+  const normalizeEmbedUrl = (raw) => {
+    const val = String(raw || '').trim();
+    if (!val) return '';
+    try {
+      const u = new URL(val);
+      if (u.protocol !== 'https:') return '';
+      if (u.hostname === 'iframe.mediadelivery.net' && u.pathname.startsWith('/embed/')) {
+        return u.toString();
+      }
+      if (u.hostname === 'player.vimeo.com' && u.pathname.startsWith('/video/')) {
+        return u.toString();
+      }
+      if (u.hostname === 'vimeo.com' || u.hostname === 'www.vimeo.com') {
+        const m = u.pathname.match(/^\/(\d+)(?:\/([a-z0-9]+))?/i);
+        if (m) {
+          const hash = m[2] ? '?h=' + encodeURIComponent(m[2]) : u.search;
+          return 'https://player.vimeo.com/video/' + m[1] + hash;
+        }
+      }
+    } catch {
+      return '';
+    }
+    return '';
+  };
+
+  const parseTimestamp = (label) => {
+    const m = String(label || '').match(/^(\d{1,2}):(\d{2})/);
+    if (!m) return null;
+    return Number(m[1]) * 60 + Number(m[2]);
+  };
+
+  const rawUnit = (document.body?.dataset?.unit || '').toUpperCase().trim();
+  const key = /^U(?:0[1-9]|10)$/.test(rawUnit)
+    ? rawUnit
+    : (/\/index\.html?$/.test(location.pathname) || location.pathname.endsWith('/iniciacion-ia/'))
+      ? 'INTRO'
+      : '';
+
+  if (!key || !Object.prototype.hasOwnProperty.call(VIDEOS, key)) return;
+
+  const entry = VIDEOS[key];
+  const localSrc = isLocalVideo(entry.url) ? String(entry.url).trim() : '';
+  const embedUrl = localSrc ? '' : normalizeEmbedUrl(entry.url);
+  const previewMode = new URLSearchParams(location.search).get('preview_video') === '1';
+
+  if (!localSrc && !embedUrl && !previewMode) return;
+
+  const anchor = document.querySelector('main .unit-hero, main .rm-hero, main > section');
+  if (!anchor || !anchor.parentNode) return;
+
+  const style = document.createElement('style');
+  style.textContent = [
+    '.rm-video-clase{background:#ffffff;border:1px solid #e4d9cd;border-left:4px solid #963f2c;border-radius:16px;padding:clamp(18px,3vw,28px);margin:20px 0 24px;box-shadow:0 8px 24px #30251a0a;color:#252b30;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}',
+    '.rm-video-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}',
+    '.rm-video-kicker{margin:0 0 4px;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#963f2c}',
+    '.rm-video-clase h2{margin:0;font-size:clamp(1.2rem,2.2vw,1.55rem);line-height:1.25;color:#793121}',
+    '.rm-video-dur{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:#edf5f6;border:1px solid #c9dfe2;color:#285e65;font-size:.82rem;font-weight:700;white-space:nowrap}',
+    '.rm-video-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid #e4d9cd;background:#252b30}',
+    '.rm-video-frame iframe,.rm-video-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#252b30;object-fit:contain}',
+    '.rm-video-preview{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#f8f5f0;color:#252b30}',
+    '.rm-video-preview strong{color:#793121;font-size:1.05rem;margin-bottom:6px}',
+    '.rm-video-preview p{margin:0;max-width:52ch;color:#53605f;font-size:.93rem}',
+    '.rm-video-chapters{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 0;padding:0}',
+    '.rm-video-chapters li{display:inline-flex}',
+    '.rm-video-ch-static{padding:5px 10px;border-radius:8px;background:#f8f5f0;border:1px solid #e4d9cd;font-size:.83rem;font-weight:600;color:#252b30}',
+    '.rm-video-ch-btn{cursor:pointer;padding:6px 11px;border-radius:8px;background:#f8f5f0;border:1px solid #e4d9cd;font:600 .83rem/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;color:#252b30}',
+    '.rm-video-ch-btn:hover{background:#edf5f6;border-color:#285e65;color:#285e65}',
+    '.rm-video-ch-btn:focus-visible{outline:3px solid #285e65;outline-offset:2px}',
+    '.rm-video-details{margin-top:12px;padding-top:10px;border-top:1px solid #e4d9cd;font-size:.92rem;color:#53605f}',
+    '.rm-video-details summary{cursor:pointer;font-weight:700;color:#285e65}',
+    '.rm-video-details summary:focus-visible{outline:3px solid #285e65;outline-offset:3px}',
+    '@media (prefers-reduced-motion: reduce){.rm-video-clase *{transition:none!important;animation:none!important}}'
+  ].join('');
+  document.head.appendChild(style);
+
+  const section = document.createElement('section');
+  section.className = 'rm-video-clase';
+  section.id = 'videoclase';
+  section.setAttribute('aria-labelledby', 'rm-video-titulo');
+
+  const head = document.createElement('div');
+  head.className = 'rm-video-head';
+
+  const titles = document.createElement('div');
+  const kicker = document.createElement('p');
+  kicker.className = 'rm-video-kicker';
+  kicker.textContent = key === 'INTRO' ? 'Videoclase · Presentación del curso' : 'Videoclase · ' + key;
+
+  const h2 = document.createElement('h2');
+  h2.id = 'rm-video-titulo';
+  h2.textContent = entry.titulo;
+  titles.append(kicker, h2);
+
+  const dur = document.createElement('span');
+  dur.className = 'rm-video-dur';
+  dur.textContent = 'Duración: ' + entry.duracion;
+  head.append(titles, dur);
+
+  const frame = document.createElement('div');
+  frame.className = 'rm-video-frame';
+  let videoEl = null;
+
+  if (localSrc) {
+    videoEl = document.createElement('video');
+    videoEl.controls = true;
+    videoEl.playsInline = true;
+    videoEl.preload = 'metadata';
+    if (isLocalPoster(entry.poster)) videoEl.poster = entry.poster;
+
+    const source = document.createElement('source');
+    source.src = localSrc;
+    source.type = 'video/mp4';
+    videoEl.appendChild(source);
+
+    if (isLocalVtt(entry.subtitulos)) {
+      const track = document.createElement('track');
+      track.kind = 'subtitles';
+      track.srclang = 'es';
+      track.label = 'Español';
+      track.src = entry.subtitulos;
+      track.default = true;
+      videoEl.appendChild(track);
+    }
+
+    frame.appendChild(videoEl);
+  } else if (embedUrl) {
+    const iframe = document.createElement('iframe');
+    iframe.src = embedUrl;
+    iframe.title = 'Videoclase: ' + entry.titulo;
+    iframe.loading = 'lazy';
+    iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.appendChild(iframe);
+  } else {
+    const box = document.createElement('div');
+    box.className = 'rm-video-preview';
+    const st = document.createElement('strong');
+    st.textContent = 'Espacio listo para videoclase (' + key + ')';
+    const msg = document.createElement('p');
+    msg.textContent = 'Vista previa activada (?preview_video=1). Pega la ruta local o URL de Bunny Stream / Vimeo en iniciacion-ia/videos-curso.js para publicar este vídeo.';
+    box.append(st, msg);
+    frame.appendChild(box);
+  }
+
+  const list = document.createElement('ul');
+  list.className = 'rm-video-chapters';
+  list.setAttribute('aria-label', 'Capítulos de la videoclase');
+  for (const ch of entry.capitulos) {
+    const li = document.createElement('li');
+    const sec = videoEl ? parseTimestamp(ch) : null;
+    if (videoEl && sec !== null) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rm-video-ch-btn';
+      btn.textContent = ch;
+      btn.addEventListener('click', () => {
+        videoEl.currentTime = sec;
+        const p = videoEl.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      });
+      li.appendChild(btn);
+    } else {
+      const span = document.createElement('span');
+      span.className = 'rm-video-ch-static';
+      span.textContent = ch;
+      li.appendChild(span);
+    }
+    list.appendChild(li);
+  }
+
+  const details = document.createElement('details');
+  details.className = 'rm-video-details';
+  const summary = document.createElement('summary');
+  summary.textContent = 'Resumen y accesibilidad de la videoclase';
+  const p = document.createElement('p');
+  p.textContent = entry.resumen + ' Activa los subtítulos en español (CC) dentro del reproductor cuando lo necesites.';
+  details.append(summary, p);
+
+  section.append(head, frame, list, details);
+  anchor.insertAdjacentElement('afterend', section);
+})();
