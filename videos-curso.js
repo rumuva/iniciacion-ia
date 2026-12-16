@@ -375,6 +375,8 @@
 
   const unitKey = ((document.body && document.body.dataset && document.body.dataset.unit) || 'U00').toUpperCase().trim();
   const storageKey = 'rm-respuestas:iniciacion-ia:' + unitKey;
+  const studentKey = 'rm-respuestas:iniciacion-ia:alumno';
+  const TEACHER_EMAIL = 'rubenmvdocencia@gmail.com';
 
   const loadSaved = () => {
     try {
@@ -383,6 +385,23 @@
       return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
     } catch {
       return {};
+    }
+  };
+
+  const loadStudentName = () => {
+    try {
+      return localStorage.getItem(studentKey) || '';
+    } catch {
+      return '';
+    }
+  };
+
+  const persistStudentName = (val) => {
+    try {
+      if (val) localStorage.setItem(studentKey, val);
+      else localStorage.removeItem(studentKey);
+    } catch {
+      /* noop */
     }
   };
 
@@ -411,15 +430,22 @@
 
   const css = document.createElement('style');
   css.textContent = [
-    '.rm-resp-guide{margin:16px 0 20px;padding:16px 18px;border-radius:14px;background:#edf5f6;border:1px solid #c9dfe2;border-left:4px solid #285e65;color:#252b30;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}',
+    '.rm-resp-guide,.rm-resp-bottom{margin:16px 0 20px;padding:16px 18px;border-radius:14px;background:#edf5f6;border:1px solid #c9dfe2;border-left:4px solid #285e65;color:#252b30;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}',
+    '.rm-resp-bottom{margin:20px 0 10px;background:#f8f5f0;border-color:#e4d9cd;border-left-color:#963f2c}',
     '.rm-resp-guide-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}',
     '.rm-resp-guide-title{margin:0 0 4px;font-size:1.02rem;font-weight:800;color:#285e65}',
-    '.rm-resp-guide-desc{margin:0;font-size:.92rem;color:#252b30;max-width:66ch}',
+    '.rm-resp-bottom .rm-resp-guide-title{color:#793121}',
+    '.rm-resp-guide-desc{margin:0;font-size:.92rem;color:#252b30;max-width:68ch}',
+    '.rm-resp-student{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}',
+    '.rm-resp-student label{font-size:.86rem;font-weight:750;color:#252b30}',
+    '.rm-resp-name{flex:1;min-width:220px;max-width:380px;padding:8px 11px;border-radius:8px;border:1px solid #c9dfe2;background:#ffffff;color:#252b30;font:14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif}',
     '.rm-resp-guide-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}',
     '.rm-resp-count{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:#ffffff;border:1px solid #c9dfe2;color:#285e65;font-size:.82rem;font-weight:750}',
+    '.rm-resp-send{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;min-height:38px;padding:7px 14px;border-radius:8px;border:1px solid #963f2c;background:#963f2c;color:#ffffff;text-decoration:none;font:700 .86rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}',
+    '.rm-resp-send:hover{background:#793121;border-color:#793121;color:#ffffff}',
     '.rm-resp-dl{cursor:pointer;min-height:38px;padding:7px 13px;border-radius:8px;border:1px solid #285e65;background:#285e65;color:#ffffff;font:700 .85rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}',
     '.rm-resp-dl:hover{background:#252b30;border-color:#252b30}',
-    '.rm-resp-dl:focus-visible,.rm-resp-btn:focus-visible,.rm-resp-input:focus-visible{outline:3px solid #285e65;outline-offset:2px}',
+    '.rm-resp-send:focus-visible,.rm-resp-dl:focus-visible,.rm-resp-btn:focus-visible,.rm-resp-input:focus-visible,.rm-resp-name:focus-visible{outline:3px solid #285e65;outline-offset:2px}',
     '.rm-resp-dl-msg{font-size:.82rem;font-weight:650;color:#285e65}',
     '.rm-resp-card{margin:12px 0 22px;padding:14px 16px;border-radius:12px;background:#f8f5f0;border:1px solid #e4d9cd;border-left:4px solid #963f2c}',
     '.rm-resp-label{display:block;font-weight:800;font-size:.94rem;color:#793121;margin:0 0 3px}',
@@ -432,7 +458,7 @@
     '.rm-resp-btn{cursor:pointer;min-height:34px;padding:5px 11px;border-radius:7px;border:1px solid #e4d9cd;background:#ffffff;color:#252b30;font:650 .82rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}',
     '.rm-resp-btn:hover{border-color:#285e65;color:#285e65;background:#edf5f6}',
     '.rm-resp-btn-clear:hover{border-color:#963f2c;color:#793121;background:#f7ece8}',
-    '@media print{.rm-resp-guide-actions,.rm-resp-btns,.rm-resp-hint{display:none!important}.rm-resp-input{border:1px solid #e4d9cd;min-height:70px}}'
+    '@media print{.rm-resp-guide-actions,.rm-resp-bottom,.rm-resp-btns,.rm-resp-hint{display:none!important}.rm-resp-input{border:1px solid #e4d9cd;min-height:70px}}'
   ].join('');
   document.head.appendChild(css);
 
@@ -450,7 +476,9 @@
   const descEl = document.createElement('p');
   descEl.className = 'rm-resp-guide-desc';
   descEl.textContent =
-    'Escribe tus respuestas directamente en cada recuadro siguiendo el enunciado y la rúbrica. Se guardan automáticamente en este navegador; también puedes descargarlas en texto o imprimir la unidad.';
+    'Escribe tus respuestas en cada recuadro. Se guardan automáticamente en este navegador y, al terminar, pulsa «Enviar al docente por correo» para mandarlas a ' +
+    TEACHER_EMAIL +
+    ' para su corrección (o descárgalas en .txt).';
   textWrap.append(titleEl, descEl);
 
   const countPill = document.createElement('span');
@@ -458,8 +486,26 @@
   countPill.setAttribute('role', 'status');
   top.append(textWrap, countPill);
 
+  const studentRow = document.createElement('div');
+  studentRow.className = 'rm-resp-student';
+  const nameLabel = document.createElement('label');
+  nameLabel.setAttribute('for', 'rm-resp-student-name');
+  nameLabel.textContent = 'Nombre del alumno/a:';
+  const nameInput = document.createElement('input');
+  nameInput.type = 'text';
+  nameInput.className = 'rm-resp-name';
+  nameInput.id = 'rm-resp-student-name';
+  nameInput.maxLength = 100;
+  nameInput.placeholder = 'Tu nombre y apellidos (para identificar tu entrega)';
+  nameInput.value = loadStudentName();
+  studentRow.append(nameLabel, nameInput);
+
   const guideActions = document.createElement('div');
   guideActions.className = 'rm-resp-guide-actions';
+  const sendTop = document.createElement('a');
+  sendTop.className = 'rm-resp-send';
+  sendTop.href = 'mailto:' + TEACHER_EMAIL;
+  sendTop.textContent = 'Enviar al docente por correo';
   const dlBtn = document.createElement('button');
   dlBtn.type = 'button';
   dlBtn.className = 'rm-resp-dl';
@@ -467,8 +513,8 @@
   const dlMsg = document.createElement('span');
   dlMsg.className = 'rm-resp-dl-msg';
   dlMsg.setAttribute('aria-live', 'polite');
-  guideActions.append(dlBtn, dlMsg);
-  guide.append(top, guideActions);
+  guideActions.append(sendTop, dlBtn, dlMsg);
+  guide.append(top, studentRow, guideActions);
 
   const firstTarget = targets[0];
   const practicaSection = firstTarget.closest('section') || firstTarget.parentNode;
@@ -480,10 +526,85 @@
   }
 
   const items = [];
+  let lastCard = null;
+
+  const buildReportText = () => {
+    const answered = items.filter((it) => it.textarea.value.trim().length > 0);
+    const unitTitle = (document.querySelector('main h1')?.textContent || unitKey).trim();
+    const alumno = nameInput.value.trim();
+    const lines = [
+      'ENTREGA DE PRÁCTICA · INICIACIÓN A LA INTELIGENCIA ARTIFICIAL',
+      'Unidad: ' + unitKey + ' — ' + unitTitle
+    ];
+    if (alumno) lines.push('Alumno/a: ' + alumno);
+    lines.push('Actividades respondidas: ' + answered.length + ' de ' + items.length);
+    lines.push('='.repeat(56), '');
+    items.forEach((it) => {
+      const val = it.textarea.value.trim();
+      lines.push(it.num + '. ' + it.title);
+      lines.push('-'.repeat(36));
+      lines.push(val || '[Sin responder]');
+      lines.push('');
+    });
+    return { answered, unitTitle, alumno, text: lines.join('\r\n') };
+  };
+
+  const triggerTxtDownload = (text) => {
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'respuestas-iniciacion-ia-' + unitKey.toLowerCase() + '.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const buildMailtoHref = () => {
+    const rep = buildReportText();
+    const who = rep.alumno ? ' · ' + rep.alumno : '';
+    const subject = 'Entrega Iniciación a la IA · ' + unitKey + who;
+    const fullHref =
+      'mailto:' +
+      TEACHER_EMAIL +
+      '?subject=' +
+      encodeURIComponent(subject) +
+      '&body=' +
+      encodeURIComponent(rep.text);
+    const shortBody =
+      'Hola Rubén,\r\n\r\nAdjunto o pego a continuación mis respuestas de ' +
+      unitKey +
+      ' (' +
+      rep.unitTitle +
+      ').' +
+      (rep.alumno ? '\r\nAlumno/a: ' + rep.alumno : '') +
+      '\r\n';
+    const shortHref =
+      'mailto:' +
+      TEACHER_EMAIL +
+      '?subject=' +
+      encodeURIComponent(subject) +
+      '&body=' +
+      encodeURIComponent(shortBody);
+    return { rep, fullHref, shortHref, isLong: fullHref.length > 1900 };
+  };
+
+  const sendAnchors = [sendTop];
   const updateSummary = () => {
     const done = items.filter((it) => it.textarea.value.trim().length > 0).length;
     countPill.textContent = 'Actividades respondidas: ' + done + ' / ' + items.length;
+    const mailInfo = buildMailtoHref();
+    const targetHref = mailInfo.isLong ? mailInfo.shortHref : mailInfo.fullHref;
+    sendAnchors.forEach((a) => {
+      a.href = targetHref;
+    });
   };
+
+  nameInput.addEventListener('input', () => {
+    persistStudentName(nameInput.value.trim());
+    updateSummary();
+  });
 
   targets.forEach((pEl, idx) => {
     const num = idx + 1;
@@ -581,42 +702,83 @@
     foot.append(status, btns);
     card.append(label, hint, textarea, foot);
     pEl.replaceWith(card);
+    lastCard = card;
     items.push({ num, title: actName || 'Actividad ' + num, textarea });
   });
 
-  dlBtn.addEventListener('click', () => {
-    const answered = items.filter((it) => it.textarea.value.trim().length > 0);
-    if (!answered.length) {
-      dlMsg.textContent = 'Escribe al menos una respuesta antes de descargar.';
-      items[0].textarea.focus();
-      return;
-    }
-    const unitTitle = (document.querySelector('main h1')?.textContent || unitKey).trim();
-    const lines = [
-      'INICIACIÓN A LA INTELIGENCIA ARTIFICIAL · ' + unitKey,
-      unitTitle,
-      'Respuestas del alumnado (' + answered.length + ' de ' + items.length + ' actividades)',
-      '='.repeat(60),
-      ''
-    ];
-    items.forEach((it) => {
-      const val = it.textarea.value.trim();
-      lines.push(it.num + '. ' + it.title);
-      lines.push('-'.repeat(40));
-      lines.push(val || '[Sin responder]');
-      lines.push('');
+  const bottomBox = document.createElement('div');
+  bottomBox.className = 'rm-resp-bottom';
+  const bottomTitle = document.createElement('p');
+  bottomTitle.className = 'rm-resp-guide-title';
+  bottomTitle.textContent = '¿Has terminado las actividades de ' + unitKey + '?';
+  const bottomDesc = document.createElement('p');
+  bottomDesc.className = 'rm-resp-guide-desc';
+  bottomDesc.textContent =
+    'Envía tus respuestas directamente al correo del docente (' +
+    TEACHER_EMAIL +
+    ') para revisión o descárgalas en un archivo de texto.';
+  const bottomActions = document.createElement('div');
+  bottomActions.className = 'rm-resp-guide-actions';
+  const sendBottom = document.createElement('a');
+  sendBottom.className = 'rm-resp-send';
+  sendBottom.href = 'mailto:' + TEACHER_EMAIL;
+  sendBottom.textContent = 'Enviar al docente por correo';
+  const dlBottom = document.createElement('button');
+  dlBottom.type = 'button';
+  dlBottom.className = 'rm-resp-dl';
+  dlBottom.textContent = 'Descargar mis respuestas (.txt)';
+  const bottomMsg = document.createElement('span');
+  bottomMsg.className = 'rm-resp-dl-msg';
+  bottomMsg.setAttribute('aria-live', 'polite');
+  bottomActions.append(sendBottom, dlBottom, bottomMsg);
+  bottomBox.append(bottomTitle, bottomDesc, bottomActions);
+  if (lastCard && lastCard.parentNode) {
+    lastCard.insertAdjacentElement('afterend', bottomBox);
+  }
+  sendAnchors.push(sendBottom);
+
+  const wireSendClick = (anchorEl, msgEl) => {
+    anchorEl.addEventListener('click', (e) => {
+      const info = buildMailtoHref();
+      if (!info.rep.answered.length) {
+        e.preventDefault();
+        msgEl.textContent = 'Escribe al menos una respuesta antes de enviarla al docente.';
+        items[0].textarea.focus();
+        return;
+      }
+      anchorEl.href = info.isLong ? info.shortHref : info.fullHref;
+      if (info.isLong) {
+        triggerTxtDownload(info.rep.text);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(info.rep.text).catch(() => {});
+        }
+        msgEl.textContent =
+          'Tus respuestas son extensas: se han descargado en .txt y copiado al portapapeles para adjuntarlas o pegarlas en el correo a ' +
+          TEACHER_EMAIL +
+          '.';
+      } else {
+        msgEl.textContent = 'Abriendo tu correo dirigido a ' + TEACHER_EMAIL + '… Revisa el texto y pulsa Enviar.';
+      }
     });
-    const blob = new Blob([lines.join('\r\n')], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'respuestas-iniciacion-ia-' + unitKey.toLowerCase() + '.txt';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    dlMsg.textContent = 'Archivo descargado (' + answered.length + ' respuestas).';
-  });
+  };
+
+  const wireDownloadClick = (btnEl, msgEl) => {
+    btnEl.addEventListener('click', () => {
+      const rep = buildReportText();
+      if (!rep.answered.length) {
+        msgEl.textContent = 'Escribe al menos una respuesta antes de descargar.';
+        items[0].textarea.focus();
+        return;
+      }
+      triggerTxtDownload(rep.text);
+      msgEl.textContent = 'Archivo descargado (' + rep.answered.length + ' respuestas).';
+    });
+  };
+
+  wireSendClick(sendTop, dlMsg);
+  wireSendClick(sendBottom, bottomMsg);
+  wireDownloadClick(dlBtn, dlMsg);
+  wireDownloadClick(dlBottom, bottomMsg);
 
   updateSummary();
 })();
