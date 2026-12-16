@@ -362,3 +362,261 @@
   section.append(head, frame, list, details);
   anchor.insertAdjacentElement('afterend', section);
 })();
+
+(function () {
+  'use strict';
+  const main = document.querySelector('main');
+  if (!main) return;
+
+  const targets = Array.from(main.querySelectorAll('p')).filter((p) =>
+    /^\s*Respuesta del alumnado:\s*_{4,}\s*$/i.test(p.textContent || '')
+  );
+  if (!targets.length) return;
+
+  const unitKey = ((document.body && document.body.dataset && document.body.dataset.unit) || 'U00').toUpperCase().trim();
+  const storageKey = 'rm-respuestas:iniciacion-ia:' + unitKey;
+
+  const loadSaved = () => {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    } catch {
+      return {};
+    }
+  };
+
+  const persistSaved = (data) => {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(data));
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const countWords = (text) => {
+    const clean = String(text || '').trim();
+    return clean ? clean.split(/\s+/).length : 0;
+  };
+
+  const findHeadingBefore = (el) => {
+    let cur = el.previousElementSibling;
+    while (cur) {
+      if (/^H[34]$/.test(cur.tagName)) return (cur.textContent || '').trim();
+      cur = cur.previousElementSibling;
+    }
+    return '';
+  };
+
+  const css = document.createElement('style');
+  css.textContent = [
+    '.rm-resp-guide{margin:16px 0 20px;padding:16px 18px;border-radius:14px;background:#edf5f6;border:1px solid #c9dfe2;border-left:4px solid #285e65;color:#252b30;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}',
+    '.rm-resp-guide-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}',
+    '.rm-resp-guide-title{margin:0 0 4px;font-size:1.02rem;font-weight:800;color:#285e65}',
+    '.rm-resp-guide-desc{margin:0;font-size:.92rem;color:#252b30;max-width:66ch}',
+    '.rm-resp-guide-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}',
+    '.rm-resp-count{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:#ffffff;border:1px solid #c9dfe2;color:#285e65;font-size:.82rem;font-weight:750}',
+    '.rm-resp-dl{cursor:pointer;min-height:38px;padding:7px 13px;border-radius:8px;border:1px solid #285e65;background:#285e65;color:#ffffff;font:700 .85rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}',
+    '.rm-resp-dl:hover{background:#252b30;border-color:#252b30}',
+    '.rm-resp-dl:focus-visible,.rm-resp-btn:focus-visible,.rm-resp-input:focus-visible{outline:3px solid #285e65;outline-offset:2px}',
+    '.rm-resp-dl-msg{font-size:.82rem;font-weight:650;color:#285e65}',
+    '.rm-resp-card{margin:12px 0 22px;padding:14px 16px;border-radius:12px;background:#f8f5f0;border:1px solid #e4d9cd;border-left:4px solid #963f2c}',
+    '.rm-resp-label{display:block;font-weight:800;font-size:.94rem;color:#793121;margin:0 0 3px}',
+    '.rm-resp-hint{margin:0 0 10px;font-size:.84rem;color:#53605f}',
+    '.rm-resp-input{display:block;width:100%;box-sizing:border-box;min-height:104px;padding:10px 12px;border-radius:9px;border:1px solid #e4d9cd;background:#ffffff;color:#252b30;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;resize:vertical}',
+    '.rm-resp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:9px}',
+    '.rm-resp-status{font-size:.81rem;font-weight:650;color:#53605f}',
+    '.rm-resp-status.is-saved{color:#285e65}',
+    '.rm-resp-btns{display:flex;gap:8px;flex-wrap:wrap}',
+    '.rm-resp-btn{cursor:pointer;min-height:34px;padding:5px 11px;border-radius:7px;border:1px solid #e4d9cd;background:#ffffff;color:#252b30;font:650 .82rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}',
+    '.rm-resp-btn:hover{border-color:#285e65;color:#285e65;background:#edf5f6}',
+    '.rm-resp-btn-clear:hover{border-color:#963f2c;color:#793121;background:#f7ece8}',
+    '@media print{.rm-resp-guide-actions,.rm-resp-btns,.rm-resp-hint{display:none!important}.rm-resp-input{border:1px solid #e4d9cd;min-height:70px}}'
+  ].join('');
+  document.head.appendChild(css);
+
+  const saved = loadSaved();
+  const guide = document.createElement('div');
+  guide.className = 'rm-resp-guide';
+  guide.id = 'cuaderno-practico';
+
+  const top = document.createElement('div');
+  top.className = 'rm-resp-guide-top';
+  const textWrap = document.createElement('div');
+  const titleEl = document.createElement('p');
+  titleEl.className = 'rm-resp-guide-title';
+  titleEl.textContent = 'Cuaderno práctico interactivo · Respuesta del alumnado';
+  const descEl = document.createElement('p');
+  descEl.className = 'rm-resp-guide-desc';
+  descEl.textContent =
+    'Escribe tus respuestas directamente en cada recuadro siguiendo el enunciado y la rúbrica. Se guardan automáticamente en este navegador; también puedes descargarlas en texto o imprimir la unidad.';
+  textWrap.append(titleEl, descEl);
+
+  const countPill = document.createElement('span');
+  countPill.className = 'rm-resp-count';
+  countPill.setAttribute('role', 'status');
+  top.append(textWrap, countPill);
+
+  const guideActions = document.createElement('div');
+  guideActions.className = 'rm-resp-guide-actions';
+  const dlBtn = document.createElement('button');
+  dlBtn.type = 'button';
+  dlBtn.className = 'rm-resp-dl';
+  dlBtn.textContent = 'Descargar mis respuestas (.txt)';
+  const dlMsg = document.createElement('span');
+  dlMsg.className = 'rm-resp-dl-msg';
+  dlMsg.setAttribute('aria-live', 'polite');
+  guideActions.append(dlBtn, dlMsg);
+  guide.append(top, guideActions);
+
+  const firstTarget = targets[0];
+  const practicaSection = firstTarget.closest('section') || firstTarget.parentNode;
+  const practicaH2 = practicaSection ? practicaSection.querySelector('h2') : null;
+  if (practicaH2) {
+    practicaH2.insertAdjacentElement('afterend', guide);
+  } else {
+    firstTarget.parentNode.insertBefore(guide, firstTarget);
+  }
+
+  const items = [];
+  const updateSummary = () => {
+    const done = items.filter((it) => it.textarea.value.trim().length > 0).length;
+    countPill.textContent = 'Actividades respondidas: ' + done + ' / ' + items.length;
+  };
+
+  targets.forEach((pEl, idx) => {
+    const num = idx + 1;
+    const actName = findHeadingBefore(pEl);
+    const fullLabel = 'Tu respuesta · ' + (actName ? actName + ' (' + num + '/' + targets.length + ')' : 'Actividad ' + num);
+    const id = 'rm-resp-' + unitKey + '-' + num;
+    const key = 'a' + num;
+
+    const card = document.createElement('div');
+    card.className = 'rm-resp-card';
+
+    const label = document.createElement('label');
+    label.className = 'rm-resp-label';
+    label.setAttribute('for', id);
+    label.textContent = fullLabel;
+
+    const hint = document.createElement('p');
+    hint.className = 'rm-resp-hint';
+    hint.textContent = 'Espacio editable de trabajo personal: redacta tu solución aquí y se guardará automáticamente en este navegador.';
+
+    const textarea = document.createElement('textarea');
+    textarea.className = 'rm-resp-input';
+    textarea.id = id;
+    textarea.rows = 4;
+    textarea.placeholder = 'Escribe aquí tu respuesta, análisis o borrador siguiendo el objetivo y la rúbrica de esta actividad…';
+    if (typeof saved[key] === 'string') {
+      textarea.value = saved[key];
+    }
+
+    const foot = document.createElement('div');
+    foot.className = 'rm-resp-foot';
+    const status = document.createElement('span');
+    status.className = 'rm-resp-status';
+    status.setAttribute('aria-live', 'polite');
+
+    const refreshStatus = (justSaved) => {
+      const words = countWords(textarea.value);
+      if (words > 0) {
+        status.className = 'rm-resp-status is-saved';
+        status.textContent = (justSaved ? 'Guardado automáticamente' : 'Respuesta guardada') + ' · ' + words + (words === 1 ? ' palabra' : ' palabras');
+      } else {
+        status.className = 'rm-resp-status';
+        status.textContent = 'Sin responder todavía';
+      }
+    };
+    refreshStatus(false);
+
+    const btns = document.createElement('div');
+    btns.className = 'rm-resp-btns';
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'rm-resp-btn';
+    copyBtn.textContent = 'Copiar respuesta';
+    copyBtn.addEventListener('click', () => {
+      const val = textarea.value.trim();
+      if (!val) {
+        status.textContent = 'Escribe algo primero para poder copiarlo';
+        textarea.focus();
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textarea.value).then(() => {
+          copyBtn.textContent = '¡Copiada!';
+          setTimeout(() => { copyBtn.textContent = 'Copiar respuesta'; }, 1800);
+        }).catch(() => {});
+      }
+    });
+
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.className = 'rm-resp-btn rm-resp-btn-clear';
+    clearBtn.textContent = 'Borrar';
+    clearBtn.addEventListener('click', () => {
+      textarea.value = '';
+      delete saved[key];
+      persistSaved(saved);
+      refreshStatus(false);
+      updateSummary();
+      textarea.focus();
+    });
+
+    textarea.addEventListener('input', () => {
+      if (textarea.value.trim()) {
+        saved[key] = textarea.value;
+      } else {
+        delete saved[key];
+      }
+      const ok = persistSaved(saved);
+      refreshStatus(ok);
+      updateSummary();
+    });
+
+    btns.append(copyBtn, clearBtn);
+    foot.append(status, btns);
+    card.append(label, hint, textarea, foot);
+    pEl.replaceWith(card);
+    items.push({ num, title: actName || 'Actividad ' + num, textarea });
+  });
+
+  dlBtn.addEventListener('click', () => {
+    const answered = items.filter((it) => it.textarea.value.trim().length > 0);
+    if (!answered.length) {
+      dlMsg.textContent = 'Escribe al menos una respuesta antes de descargar.';
+      items[0].textarea.focus();
+      return;
+    }
+    const unitTitle = (document.querySelector('main h1')?.textContent || unitKey).trim();
+    const lines = [
+      'INICIACIÓN A LA INTELIGENCIA ARTIFICIAL · ' + unitKey,
+      unitTitle,
+      'Respuestas del alumnado (' + answered.length + ' de ' + items.length + ' actividades)',
+      '='.repeat(60),
+      ''
+    ];
+    items.forEach((it) => {
+      const val = it.textarea.value.trim();
+      lines.push(it.num + '. ' + it.title);
+      lines.push('-'.repeat(40));
+      lines.push(val || '[Sin responder]');
+      lines.push('');
+    });
+    const blob = new Blob([lines.join('\r\n')], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'respuestas-iniciacion-ia-' + unitKey.toLowerCase() + '.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    dlMsg.textContent = 'Archivo descargado (' + answered.length + ' respuestas).';
+  });
+
+  updateSummary();
+})();
