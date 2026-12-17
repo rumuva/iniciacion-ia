@@ -12,7 +12,7 @@
     INTRO: {
       url: 'assets/video/00-bienvenida.mp4?v=ruben1',
       subtitulos: 'assets/video/00-bienvenida.vtt?v=ruben1',
-      poster: 'assets/portada.jpg',
+      poster: 'assets/video/00-bienvenida-poster.jpg',
       titulo: 'Bienvenida al curso: cómo aprender IA paso a paso y con criterio',
       duracion: '1 min 27 s',
       resumen: 'Presentación del itinerario de 10 unidades, enfoque práctico sin tecnicismos y reglas básicas de verificación y privacidad.',
@@ -26,7 +26,7 @@
     U01: {
       url: 'assets/video/u01.mp4?v=ruben1',
       subtitulos: 'assets/video/u01.vtt?v=ruben1',
-      poster: 'assets/portada.jpg',
+      poster: 'assets/video/u01-poster.jpg',
       titulo: 'Qué es la inteligencia artificial y dónde la usamos hoy',
       duracion: '2 min 34 s',
       resumen: 'Analizamos 5 casos cotidianos, detectamos una salida inventada y aplicamos los 3 criterios: objetivo claro, revisión humana y privacidad.',
@@ -40,7 +40,7 @@
     U02: {
       url: 'assets/video/u02.mp4?v=ruben1',
       subtitulos: 'assets/video/u02.vtt?v=ruben1',
-      poster: 'assets/portada.jpg',
+      poster: 'assets/video/u02-poster.jpg',
       titulo: 'Primeros pasos con asistentes conversacionales',
       duracion: '2 min 07 s',
       resumen: 'Recorremos una sesión completa desde cero y aplicamos 4 comprobaciones rápidas para detectar respuestas imprecisas o inventadas.',
@@ -54,7 +54,7 @@
     U03: {
       url: 'assets/video/u03.mp4?v=ruben1',
       subtitulos: 'assets/video/u03.vtt?v=ruben1',
-      poster: 'assets/portada.jpg',
+      poster: 'assets/video/u03-poster.jpg',
       titulo: 'Cómo pedir bien: iniciación a las instrucciones claras',
       duracion: '2 min 19 s',
       resumen: 'Partimos de una petición normalita y en solo dos turnos de ajuste la dejamos lista como plantilla reutilizable.',
@@ -68,7 +68,7 @@
     U04: {
       url: 'assets/video/u04.mp4?v=ruben1',
       subtitulos: 'assets/video/u04.vtt?v=ruben1',
-      poster: 'assets/portada.jpg',
+      poster: 'assets/video/u04-poster.jpg',
       titulo: 'Redacción, resumen y comunicación cotidiana con IA',
       duracion: '2 min 03 s',
       resumen: 'Transformamos una circular administrativa ficticia en un resumen fiable y un aviso claro para vecinos sin datos personales.',
@@ -82,7 +82,7 @@
     U05: {
       url: 'assets/video/u05.mp4?v=ruben1',
       subtitulos: 'assets/video/u05.vtt?v=ruben1',
-      poster: 'assets/portada.jpg',
+      poster: 'assets/video/u05-poster.jpg',
       titulo: 'Organización personal, estudio y aprendizaje desde cero',
       duracion: '1 min 49 s',
       resumen: 'Organizamos una semana realista de estudio y activamos el modo tutor paso a paso para comprender conceptos desde cero.',
@@ -96,7 +96,7 @@
     U06: {
       url: 'assets/video/u06.mp4?v=ruben1',
       subtitulos: 'assets/video/u06.vtt?v=ruben1',
-      poster: 'assets/portada.jpg',
+      poster: 'assets/video/u06-poster.jpg',
       titulo: 'Iniciación a la IA en hojas de cálculo y documentos',
       duracion: '1 min 48 s',
       resumen: 'Ordenamos una lista ficticia de gastos de un taller de barrio, aplicamos fórmulas verificadas y redactamos el informe final sin descuadres.',
@@ -110,7 +110,7 @@
     U07: {
       url: 'assets/video/u07.mp4?v=ruben1',
       subtitulos: 'assets/video/u07.vtt?v=ruben1',
-      poster: 'assets/portada.jpg',
+      poster: 'assets/video/u07-poster.jpg',
       titulo: 'Iniciación a la IA con imágenes, audio y vídeo',
       duracion: '2 min 06 s',
       resumen: 'Preparamos una descripción visual limpia, depuramos una transcripción, escribimos texto alternativo y verificamos atribución de licencias.',
@@ -124,7 +124,7 @@
     U08: {
       url: 'assets/video/u08.mp4?v=ruben1',
       subtitulos: 'assets/video/u08.vtt?v=ruben1',
-      poster: 'assets/portada.jpg',
+      poster: 'assets/video/u08-poster.jpg',
       titulo: 'Búsqueda de empleo y mejora profesional con IA',
       duracion: '1 min 57 s',
       resumen: 'Recorremos el proceso completo con el perfil ficticio Candidatura B: análisis de oferta, CV adaptado, carta y ensayo de entrevista.',
@@ -138,7 +138,7 @@
     U09: {
       url: 'assets/video/u09.mp4?v=ruben1',
       subtitulos: 'assets/video/u09.vtt?v=ruben1',
-      poster: 'assets/portada.jpg',
+      poster: 'assets/video/u09-poster.jpg',
       titulo: 'Privacidad, seguridad digital y uso responsable',
       duracion: '2 min 07 s',
       resumen: 'Aplicamos las cuatro barreras de seguridad y responsabilidad sobre cuatro situaciones cotidianas y laborales.',
@@ -152,7 +152,7 @@
     U10: {
       url: 'assets/video/u10.mp4?v=ruben1',
       subtitulos: 'assets/video/u10.vtt?v=ruben1',
-      poster: 'assets/portada.jpg',
+      poster: 'assets/video/u10-poster.jpg',
       titulo: 'Proyecto práctico inicial de integración',
       duracion: '2 min 01 s',
       resumen: 'Seguimos el caso completo Kit organizativo para taller vecinal de lectura, de la ficha inicial a la entrega comprobada.',
