@@ -477,8 +477,8 @@
     '.rm-resp-count{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:#ffffff;border:1px solid #c9dfe2;color:#285e65;font-size:.82rem;font-weight:750}',
     '.rm-resp-send{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;min-height:38px;padding:7px 14px;border-radius:8px;border:1px solid #963f2c;background:#963f2c;color:#ffffff;text-decoration:none;font:700 .86rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}',
     '.rm-resp-send:hover{background:#793121;border-color:#793121;color:#ffffff}',
-    '.rm-resp-dl{cursor:pointer;min-height:38px;padding:7px 13px;border-radius:8px;border:1px solid #285e65;background:#285e65;color:#ffffff;font:700 .85rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}',
-    '.rm-resp-dl:hover{background:#252b30;border-color:#252b30}',
+    '.rm-resp-dl{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none;cursor:pointer;min-height:38px;padding:7px 13px;border-radius:8px;border:1px solid #285e65;background:#285e65;color:#ffffff;font:700 .85rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}',
+    '.rm-resp-dl:hover{background:#252b30;border-color:#252b30;color:#ffffff}',
     '.rm-resp-send:focus-visible,.rm-resp-dl:focus-visible,.rm-resp-btn:focus-visible,.rm-resp-input:focus-visible,.rm-resp-name:focus-visible{outline:3px solid #285e65;outline-offset:2px}',
     '.rm-resp-dl-msg{font-size:.82rem;font-weight:650;color:#285e65}',
     '.rm-resp-card{margin:12px 0 22px;padding:14px 16px;border-radius:12px;background:#f8f5f0;border:1px solid #e4d9cd;border-left:4px solid #963f2c}',
@@ -510,7 +510,7 @@
   const descEl = document.createElement('p');
   descEl.className = 'rm-resp-guide-desc';
   descEl.textContent =
-    'Escribe tus respuestas en cada recuadro. Se guardan automáticamente en este navegador y, al terminar, pulsa «Enviar al docente por correo» para mandarlas a ' +
+    'Escribe tus respuestas en cada recuadro. Se guardan automáticamente en este navegador y, al terminar, pulsa «Enviar al docente por Gmail» para mandarlas a ' +
     TEACHER_EMAIL +
     ' para su corrección (o descárgalas en .txt).';
   textWrap.append(titleEl, descEl);
@@ -534,12 +534,19 @@
   nameInput.value = loadStudentName();
   studentRow.append(nameLabel, nameInput);
 
+  const gmailBaseHref = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(TEACHER_EMAIL);
   const guideActions = document.createElement('div');
   guideActions.className = 'rm-resp-guide-actions';
   const sendTop = document.createElement('a');
   sendTop.className = 'rm-resp-send';
-  sendTop.href = 'mailto:' + TEACHER_EMAIL;
-  sendTop.textContent = 'Enviar al docente por correo';
+  sendTop.href = gmailBaseHref;
+  sendTop.target = '_blank';
+  sendTop.rel = 'noopener noreferrer';
+  sendTop.textContent = 'Enviar al docente por Gmail';
+  const mailtoTop = document.createElement('a');
+  mailtoTop.className = 'rm-resp-dl';
+  mailtoTop.href = 'mailto:' + TEACHER_EMAIL;
+  mailtoTop.textContent = 'Otra app de correo';
   const dlBtn = document.createElement('button');
   dlBtn.type = 'button';
   dlBtn.className = 'rm-resp-dl';
@@ -547,7 +554,7 @@
   const dlMsg = document.createElement('span');
   dlMsg.className = 'rm-resp-dl-msg';
   dlMsg.setAttribute('aria-live', 'polite');
-  guideActions.append(sendTop, dlBtn, dlMsg);
+  guideActions.append(sendTop, mailtoTop, dlBtn, dlMsg);
   guide.append(top, studentRow, guideActions);
 
   const firstTarget = targets[0];
@@ -621,17 +628,37 @@
       encodeURIComponent(subject) +
       '&body=' +
       encodeURIComponent(shortBody);
-    return { rep, fullHref, shortHref, isLong: fullHref.length > 1900 };
+    const gmailPrefix =
+      gmailBaseHref +
+      '&su=' +
+      encodeURIComponent(subject) +
+      '&body=';
+    const gmailFullHref = gmailPrefix + encodeURIComponent(rep.text);
+    const gmailShortHref = gmailPrefix + encodeURIComponent(shortBody);
+    return {
+      rep,
+      fullHref,
+      shortHref,
+      isLong: fullHref.length > 1900,
+      gmailFullHref,
+      gmailShortHref,
+      isGmailLong: gmailFullHref.length > 4500
+    };
   };
 
-  const sendAnchors = [sendTop];
+  const gmailAnchors = [sendTop];
+  const mailtoAnchors = [mailtoTop];
   const updateSummary = () => {
     const done = items.filter((it) => it.textarea.value.trim().length > 0).length;
     countPill.textContent = 'Actividades respondidas: ' + done + ' / ' + items.length;
     const mailInfo = buildMailtoHref();
-    const targetHref = mailInfo.isLong ? mailInfo.shortHref : mailInfo.fullHref;
-    sendAnchors.forEach((a) => {
-      a.href = targetHref;
+    const gmailTarget = mailInfo.isGmailLong ? mailInfo.gmailShortHref : mailInfo.gmailFullHref;
+    const mailtoTarget = mailInfo.isLong ? mailInfo.shortHref : mailInfo.fullHref;
+    gmailAnchors.forEach((a) => {
+      a.href = gmailTarget;
+    });
+    mailtoAnchors.forEach((a) => {
+      a.href = mailtoTarget;
     });
   };
 
@@ -755,8 +782,14 @@
   bottomActions.className = 'rm-resp-guide-actions';
   const sendBottom = document.createElement('a');
   sendBottom.className = 'rm-resp-send';
-  sendBottom.href = 'mailto:' + TEACHER_EMAIL;
-  sendBottom.textContent = 'Enviar al docente por correo';
+  sendBottom.href = gmailBaseHref;
+  sendBottom.target = '_blank';
+  sendBottom.rel = 'noopener noreferrer';
+  sendBottom.textContent = 'Enviar al docente por Gmail';
+  const mailtoBottom = document.createElement('a');
+  mailtoBottom.className = 'rm-resp-dl';
+  mailtoBottom.href = 'mailto:' + TEACHER_EMAIL;
+  mailtoBottom.textContent = 'Otra app de correo';
   const dlBottom = document.createElement('button');
   dlBottom.type = 'button';
   dlBottom.className = 'rm-resp-dl';
@@ -764,14 +797,15 @@
   const bottomMsg = document.createElement('span');
   bottomMsg.className = 'rm-resp-dl-msg';
   bottomMsg.setAttribute('aria-live', 'polite');
-  bottomActions.append(sendBottom, dlBottom, bottomMsg);
+  bottomActions.append(sendBottom, mailtoBottom, dlBottom, bottomMsg);
   bottomBox.append(bottomTitle, bottomDesc, bottomActions);
   if (lastCard && lastCard.parentNode) {
     lastCard.insertAdjacentElement('afterend', bottomBox);
   }
-  sendAnchors.push(sendBottom);
+  gmailAnchors.push(sendBottom);
+  mailtoAnchors.push(mailtoBottom);
 
-  const wireSendClick = (anchorEl, msgEl) => {
+  const wireSendClick = (anchorEl, msgEl, mode) => {
     anchorEl.addEventListener('click', (e) => {
       const info = buildMailtoHref();
       if (!info.rep.answered.length) {
@@ -780,8 +814,11 @@
         items[0].textarea.focus();
         return;
       }
-      anchorEl.href = info.isLong ? info.shortHref : info.fullHref;
-      if (info.isLong) {
+      const isTooLong = mode === 'gmail' ? info.isGmailLong : info.isLong;
+      anchorEl.href = mode === 'gmail'
+        ? (isTooLong ? info.gmailShortHref : info.gmailFullHref)
+        : (isTooLong ? info.shortHref : info.fullHref);
+      if (isTooLong) {
         triggerTxtDownload(info.rep.text);
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(info.rep.text).catch(() => {});
@@ -791,7 +828,9 @@
           TEACHER_EMAIL +
           '.';
       } else {
-        msgEl.textContent = 'Abriendo tu correo dirigido a ' + TEACHER_EMAIL + '… Revisa el texto y pulsa Enviar.';
+        msgEl.textContent = mode === 'gmail'
+          ? 'Abriendo Gmail dirigido a ' + TEACHER_EMAIL + '… Revisa el texto y pulsa Enviar.'
+          : 'Abriendo tu correo dirigido a ' + TEACHER_EMAIL + '… Revisa el texto y pulsa Enviar.';
       }
     });
   };
@@ -809,8 +848,10 @@
     });
   };
 
-  wireSendClick(sendTop, dlMsg);
-  wireSendClick(sendBottom, bottomMsg);
+  wireSendClick(sendTop, dlMsg, 'gmail');
+  wireSendClick(sendBottom, bottomMsg, 'gmail');
+  wireSendClick(mailtoTop, dlMsg, 'mailto');
+  wireSendClick(mailtoBottom, bottomMsg, 'mailto');
   wireDownloadClick(dlBtn, dlMsg);
   wireDownloadClick(dlBottom, bottomMsg);
 
