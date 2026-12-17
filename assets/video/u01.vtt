@@ -1,77 +1,184 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:10.935
-Bienvenido o bienvenida a la Unidad 1: Qué es la inteligencia artificial y dónde la usamos hoy.
+00:00:00.450 --> 00:00:04.689
+Bienvenido o bienvenida a la Unidad 1:
 
 2
-00:00:11.385 --> 00:00:20.301
-Mucha gente piensa que la inteligencia artificial empezó hace un par de años con los chats que escriben textos.
+00:00:04.689 --> 00:00:10.935
+Qué es la inteligencia artificial
+y dónde la usamos hoy.
 
 3
-00:00:20.301 --> 00:00:40.303
-Pero la realidad es que llevas años conviviendo con ella en silencio: cuando el filtro del correo aparta el spam, cuando el navegador calcula una ruta evitando un atasco o cuando una plataforma te recomienda una película parecida a las que ya viste.
+00:00:11.385 --> 00:00:17.545
+Mucha gente piensa que la inteligencia
+artificial empezó hace un par de años
 
 4
-00:00:40.753 --> 00:00:46.883
-Para entenderla sin tecnicismos, conviene distinguir tres escalones muy claros.
+00:00:17.545 --> 00:00:20.301
+con los chats que escriben textos.
 
 5
-00:00:46.883 --> 00:00:51.460
-El primero son los programas tradicionales de reglas fijas.
+00:00:20.301 --> 00:00:25.911
+Pero la realidad es que llevas años
+conviviendo con ella en silencio:
 
 6
-00:00:51.460 --> 00:00:58.366
-Un programa clásico sigue una receta exacta que escribió una persona: si ocurre A, haz B.
+00:00:25.911 --> 00:00:29.408
+cuando el filtro del
+correo aparta el spam,
 
 7
-00:00:58.366 --> 00:01:03.021
-Por ejemplo, una calculadora o una fórmula sencilla de suma.
+00:00:29.408 --> 00:00:34.937
+cuando el navegador calcula una ruta
+evitando un atasco o cuando una
 
 8
+00:00:34.937 --> 00:00:40.303
+plataforma te recomienda una película
+parecida a las que ya viste.
+
+9
+00:00:40.753 --> 00:00:43.268
+Para entenderla sin tecnicismos,
+
+10
+00:00:43.268 --> 00:00:46.883
+conviene distinguir tres
+escalones muy claros.
+
+11
+00:00:46.883 --> 00:00:51.460
+El primero son los programas
+tradicionales de reglas fijas.
+
+12
+00:00:51.460 --> 00:00:56.875
+Un programa clásico sigue una receta
+exacta que escribió una persona:
+
+13
+00:00:56.875 --> 00:00:58.366
+si ocurre A, haz B.
+
+14
+00:00:58.366 --> 00:01:03.021
+Por ejemplo, una calculadora o
+una fórmula sencilla de suma.
+
+15
 00:01:03.021 --> 00:01:05.659
 No aprende; siempre hace lo mismo.
 
-9
-00:01:06.109 --> 00:01:12.063
-El segundo escalón son los sistemas que aprenden de patrones a partir de miles de ejemplos.
-
-10
-00:01:12.063 --> 00:01:23.448
-Nadie les escribe una lista interminable de reglas para reconocer una matrícula o un correo fraudulento; el sistema analiza ejemplos pasados y calcula qué es lo más probable.
-
-11
-00:01:23.448 --> 00:01:31.496
-Y el tercer escalón es la inteligencia artificial generativa, la que hoy conocemos por asistentes de texto, imagen o audio.
-
-12
-00:01:31.496 --> 00:01:40.002
-En lugar de limitarse a clasificar, genera una respuesta nueva palabra a palabra o píxel a píxel basándose en lo que ha aprendido.
-
-13
-00:01:40.002 --> 00:01:43.339
-Aquí es donde conviene tener los pies en la tierra.
-
-14
-00:01:43.339 --> 00:01:52.630
-La IA generativa redacta muy bien y parece muy segura de sí misma, pero no comprende el mundo como una persona ni consulta la verdad absoluta.
-
-15
-00:01:52.630 --> 00:02:00.154
-Si le falta contexto o le preguntas por un dato muy específico, puede inventar una respuesta con total naturalidad.
-
 16
-00:02:00.154 --> 00:02:08.529
-Por eso en la demostración de esta unidad vamos a revisar cinco situaciones reales y a detectar dónde falla una salida simulada.
+00:01:06.109 --> 00:01:11.269
+El segundo escalón son los sistemas que
+aprenden de patrones a partir de miles
 
 17
-00:02:08.979 --> 00:02:21.651
-Quédate con tres reglas de oro desde hoy mismo: define qué necesitas, revisa siempre los datos antes de darlos por buenos y no pegues nunca datos personales o confidenciales en herramientas abiertas.
+00:01:11.269 --> 00:01:12.063
+de ejemplos.
 
 18
-00:02:22.101 --> 00:02:31.455
-Ahora baja al contenido de la unidad, completa las actividades y realiza la autoevaluación de cinco preguntas para afianzar lo aprendido.
+00:01:12.063 --> 00:01:16.630
+Nadie les escribe una lista interminable
+de reglas para reconocer una
 
 19
+00:01:16.630 --> 00:01:18.881
+matrícula o un correo fraudulento;
+
+20
+00:01:18.881 --> 00:01:23.448
+el sistema analiza ejemplos pasados
+y calcula qué es lo más probable.
+
+21
+00:01:23.448 --> 00:01:27.472
+Y el tercer escalón es la
+inteligencia artificial generativa,
+
+22
+00:01:27.472 --> 00:01:31.496
+la que hoy conocemos por asistentes
+de texto, imagen o audio.
+
+23
+00:01:31.496 --> 00:01:33.822
+En lugar de limitarse a clasificar,
+
+24
+00:01:33.822 --> 00:01:38.872
+genera una respuesta nueva palabra a
+palabra o píxel a píxel basándose en lo
+
+25
+00:01:38.872 --> 00:01:40.002
+que ha aprendido.
+
+26
+00:01:40.002 --> 00:01:43.339
+Aquí es donde conviene tener
+los pies en la tierra.
+
+27
+00:01:43.339 --> 00:01:47.688
+La IA generativa redacta muy bien
+y parece muy segura de sí misma,
+
+28
+00:01:47.688 --> 00:01:52.630
+pero no comprende el mundo como una
+persona ni consulta la verdad absoluta.
+
+29
+00:01:52.630 --> 00:01:56.788
+Si le falta contexto o le preguntas
+por un dato muy específico,
+
+30
+00:01:56.788 --> 00:02:00.154
+puede inventar una respuesta
+con total naturalidad.
+
+31
+00:02:00.154 --> 00:02:05.100
+Por eso en la demostración de esta
+unidad vamos a revisar cinco situaciones
+
+32
+00:02:05.100 --> 00:02:08.529
+reales y a detectar dónde
+falla una salida simulada.
+
+33
+00:02:08.979 --> 00:02:12.002
+Quédate con tres reglas
+de oro desde hoy mismo:
+
+34
+00:02:12.002 --> 00:02:17.020
+define qué necesitas, revisa siempre los
+datos antes de darlos por buenos y no
+
+35
+00:02:17.020 --> 00:02:21.651
+pegues nunca datos personales o
+confidenciales en herramientas abiertas.
+
+36
+00:02:22.101 --> 00:02:24.665
+Ahora baja al contenido de la unidad,
+
+37
+00:02:24.665 --> 00:02:29.931
+completa las actividades y realiza la
+autoevaluación de cinco preguntas para
+
+38
+00:02:29.931 --> 00:02:31.455
+afianzar lo aprendido.
+
+39
 00:02:31.455 --> 00:02:33.162
 Nos vemos en la Unidad 2.

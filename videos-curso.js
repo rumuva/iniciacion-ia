@@ -11,7 +11,7 @@
   const VIDEOS = {
     INTRO: {
       url: 'assets/video/00-bienvenida.mp4?v=ruben1',
-      subtitulos: 'assets/video/00-bienvenida.vtt?v=ruben1',
+      subtitulos: 'assets/video/00-bienvenida.vtt?v=ruben2',
       poster: 'assets/video/00-bienvenida-poster.jpg',
       titulo: 'Bienvenida al curso: cómo aprender IA paso a paso y con criterio',
       duracion: '1 min 27 s',
@@ -25,7 +25,7 @@
     },
     U01: {
       url: 'assets/video/u01.mp4?v=ruben1',
-      subtitulos: 'assets/video/u01.vtt?v=ruben1',
+      subtitulos: 'assets/video/u01.vtt?v=ruben2',
       poster: 'assets/video/u01-poster.jpg',
       titulo: 'Qué es la inteligencia artificial y dónde la usamos hoy',
       duracion: '2 min 34 s',
@@ -39,7 +39,7 @@
     },
     U02: {
       url: 'assets/video/u02.mp4?v=ruben1',
-      subtitulos: 'assets/video/u02.vtt?v=ruben1',
+      subtitulos: 'assets/video/u02.vtt?v=ruben2',
       poster: 'assets/video/u02-poster.jpg',
       titulo: 'Primeros pasos con asistentes conversacionales',
       duracion: '2 min 07 s',
@@ -53,7 +53,7 @@
     },
     U03: {
       url: 'assets/video/u03.mp4?v=ruben1',
-      subtitulos: 'assets/video/u03.vtt?v=ruben1',
+      subtitulos: 'assets/video/u03.vtt?v=ruben2',
       poster: 'assets/video/u03-poster.jpg',
       titulo: 'Cómo pedir bien: iniciación a las instrucciones claras',
       duracion: '2 min 19 s',
@@ -67,7 +67,7 @@
     },
     U04: {
       url: 'assets/video/u04.mp4?v=ruben1',
-      subtitulos: 'assets/video/u04.vtt?v=ruben1',
+      subtitulos: 'assets/video/u04.vtt?v=ruben2',
       poster: 'assets/video/u04-poster.jpg',
       titulo: 'Redacción, resumen y comunicación cotidiana con IA',
       duracion: '2 min 03 s',
@@ -81,7 +81,7 @@
     },
     U05: {
       url: 'assets/video/u05.mp4?v=ruben1',
-      subtitulos: 'assets/video/u05.vtt?v=ruben1',
+      subtitulos: 'assets/video/u05.vtt?v=ruben2',
       poster: 'assets/video/u05-poster.jpg',
       titulo: 'Organización personal, estudio y aprendizaje desde cero',
       duracion: '1 min 49 s',
@@ -95,7 +95,7 @@
     },
     U06: {
       url: 'assets/video/u06.mp4?v=ruben1',
-      subtitulos: 'assets/video/u06.vtt?v=ruben1',
+      subtitulos: 'assets/video/u06.vtt?v=ruben2',
       poster: 'assets/video/u06-poster.jpg',
       titulo: 'Iniciación a la IA en hojas de cálculo y documentos',
       duracion: '1 min 48 s',
@@ -109,7 +109,7 @@
     },
     U07: {
       url: 'assets/video/u07.mp4?v=ruben1',
-      subtitulos: 'assets/video/u07.vtt?v=ruben1',
+      subtitulos: 'assets/video/u07.vtt?v=ruben2',
       poster: 'assets/video/u07-poster.jpg',
       titulo: 'Iniciación a la IA con imágenes, audio y vídeo',
       duracion: '2 min 06 s',
@@ -123,7 +123,7 @@
     },
     U08: {
       url: 'assets/video/u08.mp4?v=ruben1',
-      subtitulos: 'assets/video/u08.vtt?v=ruben1',
+      subtitulos: 'assets/video/u08.vtt?v=ruben2',
       poster: 'assets/video/u08-poster.jpg',
       titulo: 'Búsqueda de empleo y mejora profesional con IA',
       duracion: '1 min 57 s',
@@ -137,7 +137,7 @@
     },
     U09: {
       url: 'assets/video/u09.mp4?v=ruben1',
-      subtitulos: 'assets/video/u09.vtt?v=ruben1',
+      subtitulos: 'assets/video/u09.vtt?v=ruben2',
       poster: 'assets/video/u09-poster.jpg',
       titulo: 'Privacidad, seguridad digital y uso responsable',
       duracion: '2 min 07 s',
@@ -151,7 +151,7 @@
     },
     U10: {
       url: 'assets/video/u10.mp4?v=ruben1',
-      subtitulos: 'assets/video/u10.vtt?v=ruben1',
+      subtitulos: 'assets/video/u10.vtt?v=ruben2',
       poster: 'assets/video/u10-poster.jpg',
       titulo: 'Proyecto práctico inicial de integración',
       duracion: '2 min 01 s',
@@ -237,8 +237,14 @@
     '.rm-video-kicker{margin:0 0 4px;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#963f2c}',
     '.rm-video-clase h2{margin:0;font-size:clamp(1.2rem,2.2vw,1.55rem);line-height:1.25;color:#793121}',
     '.rm-video-dur{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:#edf5f6;border:1px solid #c9dfe2;color:#285e65;font-size:.82rem;font-weight:700;white-space:nowrap}',
+    '.rm-video-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}',
+    '.rm-video-cc-btn{cursor:pointer;display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:#edf5f6;border:1px solid #c9dfe2;color:#285e65;font:700 .82rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap}',
+    '.rm-video-cc-btn[aria-pressed="false"]{background:#f8f5f0;border-color:#e4d9cd;color:#53605f}',
+    '.rm-video-cc-btn:focus-visible{outline:3px solid #285e65;outline-offset:2px}',
     '.rm-video-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid #e4d9cd;background:#252b30}',
     '.rm-video-frame iframe,.rm-video-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#252b30;object-fit:contain}',
+    '.rm-video-frame video::cue{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:clamp(12px,1.25vw,15px);line-height:1.3;color:#ffffff;background-color:#252b30cc;text-shadow:0 1px 2px #252b30}',
+    '.rm-video-frame video:fullscreen::cue{font-size:clamp(18px,2vw,24px);line-height:1.35}',
     '.rm-video-preview{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#f8f5f0;color:#252b30}',
     '.rm-video-preview strong{color:#793121;font-size:1.05rem;margin-bottom:6px}',
     '.rm-video-preview p{margin:0;max-width:52ch;color:#53605f;font-size:.93rem}',
@@ -273,10 +279,14 @@
   h2.textContent = entry.titulo;
   titles.append(kicker, h2);
 
+  const meta = document.createElement('div');
+  meta.className = 'rm-video-meta';
+
   const dur = document.createElement('span');
   dur.className = 'rm-video-dur';
   dur.textContent = 'Duración: ' + entry.duracion;
-  head.append(titles, dur);
+  meta.appendChild(dur);
+  head.append(titles, meta);
 
   const frame = document.createElement('div');
   frame.className = 'rm-video-frame';
@@ -302,6 +312,30 @@
       track.src = entry.subtitulos;
       track.default = true;
       videoEl.appendChild(track);
+
+      const ccBtn = document.createElement('button');
+      ccBtn.type = 'button';
+      ccBtn.className = 'rm-video-cc-btn';
+      const getActiveTrack = () => track.track || (videoEl.textTracks && videoEl.textTracks[0]) || null;
+      const syncBtn = () => {
+        const tt = getActiveTrack();
+        const isShowing = tt ? tt.mode === 'showing' : ccBtn.getAttribute('aria-pressed') !== 'false';
+        ccBtn.setAttribute('aria-pressed', isShowing ? 'true' : 'false');
+        ccBtn.textContent = isShowing ? 'Subtítulos: Sí' : 'Subtítulos: No';
+      };
+      ccBtn.setAttribute('aria-pressed', 'true');
+      ccBtn.textContent = 'Subtítulos: Sí';
+      ccBtn.addEventListener('click', () => {
+        const tt = getActiveTrack();
+        const nextShowing = !(tt ? tt.mode === 'showing' : ccBtn.getAttribute('aria-pressed') === 'true');
+        if (tt) tt.mode = nextShowing ? 'showing' : 'hidden';
+        ccBtn.setAttribute('aria-pressed', nextShowing ? 'true' : 'false');
+        ccBtn.textContent = nextShowing ? 'Subtítulos: Sí' : 'Subtítulos: No';
+      });
+      if (videoEl.textTracks && typeof videoEl.textTracks.addEventListener === 'function') {
+        videoEl.textTracks.addEventListener('change', syncBtn);
+      }
+      meta.appendChild(ccBtn);
     }
 
     frame.appendChild(videoEl);
