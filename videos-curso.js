@@ -10,157 +10,157 @@
    */
   const VIDEOS = {
     INTRO: {
-      url: 'assets/video/00-bienvenida.mp4?v=ruben1',
-      subtitulos: 'assets/video/00-bienvenida.vtt?v=ruben2',
+      url: 'assets/video/00-bienvenida.mp4?v=el1',
+      subtitulos: 'assets/video/00-bienvenida.vtt?v=el1',
       poster: 'assets/video/00-bienvenida-poster.jpg',
       titulo: 'Bienvenida al curso: cómo aprender IA paso a paso y con criterio',
-      duracion: '1 min 27 s',
+      duracion: '1 min 22 s',
       resumen: 'Presentación del itinerario de 10 unidades, enfoque práctico sin tecnicismos y reglas básicas de verificación y privacidad.',
       capitulos: [
         '00:00 · Bienvenida al curso',
-        '00:19 · Recorrido por las 10 unidades',
-        '00:50 · Criterio humano y privacidad',
-        '01:08 · Metodología y cómo empezar'
+        '00:18 · Recorrido por las 10 unidades',
+        '00:46 · Criterio humano y privacidad',
+        '01:04 · Metodología y cómo empezar'
       ]
     },
     U01: {
-      url: 'assets/video/u01.mp4?v=ruben1',
-      subtitulos: 'assets/video/u01.vtt?v=ruben2',
+      url: 'assets/video/u01.mp4?v=el1',
+      subtitulos: 'assets/video/u01.vtt?v=el1',
       poster: 'assets/video/u01-poster.jpg',
       titulo: 'Qué es la inteligencia artificial y dónde la usamos hoy',
-      duracion: '2 min 34 s',
+      duracion: '2 min 20 s',
       resumen: 'Analizamos 5 casos cotidianos, detectamos una salida inventada y aplicamos los 3 criterios: objetivo claro, revisión humana y privacidad.',
       capitulos: [
         '00:00 · Bienvenida y uso cotidiano',
-        '00:41 · Reglas, patrones e IA generativa',
-        '01:06 · Esquema y demostración',
-        '02:09 · Reglas de oro y práctica'
+        '00:29 · Reglas, patrones e IA generativa',
+        '00:51 · Esquema y demostración',
+        '01:55 · Reglas de oro y práctica'
       ]
     },
     U02: {
-      url: 'assets/video/u02.mp4?v=ruben1',
-      subtitulos: 'assets/video/u02.vtt?v=ruben2',
+      url: 'assets/video/u02.mp4?v=el1',
+      subtitulos: 'assets/video/u02.vtt?v=el1',
       poster: 'assets/video/u02-poster.jpg',
       titulo: 'Primeros pasos con asistentes conversacionales',
-      duracion: '2 min 07 s',
+      duracion: '2 min 04 s',
       resumen: 'Recorremos una sesión completa desde cero y aplicamos 4 comprobaciones rápidas para detectar respuestas imprecisas o inventadas.',
       capitulos: [
         '00:00 · Superar la pantalla inicial',
-        '00:23 · Interfaz, hilos y privacidad',
-        '00:47 · Esquema y consulta clara',
-        '01:27 · Detectar errores y cierre'
+        '00:21 · Interfaz, hilos y privacidad',
+        '00:46 · Esquema y consulta clara',
+        '01:25 · Detectar errores y cierre'
       ]
     },
     U03: {
-      url: 'assets/video/u03.mp4?v=ruben1',
-      subtitulos: 'assets/video/u03.vtt?v=ruben2',
+      url: 'assets/video/u03.mp4?v=el1',
+      subtitulos: 'assets/video/u03.vtt?v=el1',
       poster: 'assets/video/u03-poster.jpg',
       titulo: 'Cómo pedir bien: iniciación a las instrucciones claras',
-      duracion: '2 min 19 s',
+      duracion: '2 min 01 s',
       resumen: 'Partimos de una petición normalita y en solo dos turnos de ajuste la dejamos lista como plantilla reutilizable.',
       capitulos: [
         '00:00 · Adiós al mito del prompt mágico',
-        '00:30 · Las 4 piezas de una petición',
-        '00:53 · Esquema y mejora en dos turnos',
-        '01:41 · Tu plantilla y práctica'
+        '00:26 · Las 4 piezas de una petición',
+        '00:47 · Esquema y mejora en dos turnos',
+        '01:28 · Tu plantilla y práctica'
       ]
     },
     U04: {
-      url: 'assets/video/u04.mp4?v=ruben1',
-      subtitulos: 'assets/video/u04.vtt?v=ruben2',
+      url: 'assets/video/u04.mp4?v=el1',
+      subtitulos: 'assets/video/u04.vtt?v=el1',
       poster: 'assets/video/u04-poster.jpg',
       titulo: 'Redacción, resumen y comunicación cotidiana con IA',
-      duracion: '2 min 03 s',
+      duracion: '1 min 52 s',
       resumen: 'Transformamos una circular administrativa ficticia en un resumen fiable y un aviso claro para vecinos sin datos personales.',
       capitulos: [
         '00:00 · Ahorrar tiempo al leer y redactar',
-        '00:22 · Resúmenes y adaptación de tono',
-        '00:51 · Esquema y corrección explicada',
-        '01:40 · Caso guiado y práctica'
+        '00:21 · Resúmenes y adaptación de tono',
+        '00:50 · Esquema y corrección explicada',
+        '01:31 · Caso guiado y práctica'
       ]
     },
     U05: {
-      url: 'assets/video/u05.mp4?v=ruben1',
-      subtitulos: 'assets/video/u05.vtt?v=ruben2',
+      url: 'assets/video/u05.mp4?v=el1',
+      subtitulos: 'assets/video/u05.vtt?v=el1',
       poster: 'assets/video/u05-poster.jpg',
       titulo: 'Organización personal, estudio y aprendizaje desde cero',
-      duracion: '1 min 49 s',
+      duracion: '1 min 45 s',
       resumen: 'Organizamos una semana realista de estudio y activamos el modo tutor paso a paso para comprender conceptos desde cero.',
       capitulos: [
         '00:00 · Estudiar sin copiar respuestas',
-        '00:26 · Agenda realista y modo tutor',
+        '00:25 · Agenda realista y modo tutor',
         '00:34 · Esquema, fichas e idiomas',
-        '01:17 · Demostración y práctica'
+        '01:15 · Demostración y práctica'
       ]
     },
     U06: {
-      url: 'assets/video/u06.mp4?v=ruben1',
-      subtitulos: 'assets/video/u06.vtt?v=ruben2',
+      url: 'assets/video/u06.mp4?v=el1',
+      subtitulos: 'assets/video/u06.vtt?v=el1',
       poster: 'assets/video/u06-poster.jpg',
       titulo: 'Iniciación a la IA en hojas de cálculo y documentos',
-      duracion: '1 min 48 s',
+      duracion: '1 min 46 s',
       resumen: 'Ordenamos una lista ficticia de gastos de un taller de barrio, aplicamos fórmulas verificadas y redactamos el informe final sin descuadres.',
       capitulos: [
         '00:00 · Por qué no calcular en el chat',
-        '00:32 · Tablas limpias y fórmulas',
-        '00:53 · Esquema e informe verificado',
-        '01:26 · Regla cifra a cifra'
+        '00:31 · Tablas limpias y fórmulas',
+        '00:55 · Esquema e informe verificado',
+        '01:25 · Regla cifra a cifra'
       ]
     },
     U07: {
-      url: 'assets/video/u07.mp4?v=ruben1',
-      subtitulos: 'assets/video/u07.vtt?v=ruben2',
+      url: 'assets/video/u07.mp4?v=el1',
+      subtitulos: 'assets/video/u07.vtt?v=el1',
       poster: 'assets/video/u07-poster.jpg',
       titulo: 'Iniciación a la IA con imágenes, audio y vídeo',
-      duracion: '2 min 06 s',
+      duracion: '1 min 41 s',
       resumen: 'Preparamos una descripción visual limpia, depuramos una transcripción, escribimos texto alternativo y verificamos atribución de licencias.',
       capitulos: [
         '00:00 · Del texto al universo audiovisual',
-        '00:30 · Bocetos visuales y accesibilidad',
-        '01:01 · Esquema, detección y licencias',
-        '01:39 · Demostración y práctica'
+        '00:25 · Bocetos visuales y accesibilidad',
+        '00:47 · Esquema, detección y licencias',
+        '01:20 · Demostración y práctica'
       ]
     },
     U08: {
-      url: 'assets/video/u08.mp4?v=ruben1',
-      subtitulos: 'assets/video/u08.vtt?v=ruben2',
+      url: 'assets/video/u08.mp4?v=el1',
+      subtitulos: 'assets/video/u08.vtt?v=el1',
       poster: 'assets/video/u08-poster.jpg',
       titulo: 'Búsqueda de empleo y mejora profesional con IA',
-      duracion: '1 min 57 s',
+      duracion: '1 min 46 s',
       resumen: 'Recorremos el proceso completo con el perfil ficticio Candidatura B: análisis de oferta, CV adaptado, carta y ensayo de entrevista.',
       capitulos: [
         '00:00 · Búsqueda honesta y con criterio',
-        '00:34 · Analizar ofertas y adaptar CV',
-        '00:54 · Esquema y ensayo de entrevista',
-        '01:27 · Plan semanal y práctica'
+        '00:29 · Analizar ofertas y adaptar CV',
+        '00:48 · Esquema y ensayo de entrevista',
+        '01:22 · Plan semanal y práctica'
       ]
     },
     U09: {
-      url: 'assets/video/u09.mp4?v=ruben1',
-      subtitulos: 'assets/video/u09.vtt?v=ruben2',
+      url: 'assets/video/u09.mp4?v=el1',
+      subtitulos: 'assets/video/u09.vtt?v=el1',
       poster: 'assets/video/u09-poster.jpg',
       titulo: 'Privacidad, seguridad digital y uso responsable',
-      duracion: '2 min 07 s',
+      duracion: '1 min 51 s',
       resumen: 'Aplicamos las cuatro barreras de seguridad y responsabilidad sobre cuatro situaciones cotidianas y laborales.',
       capitulos: [
         '00:00 · Privacidad antes de escribir',
-        '00:23 · Casos sintéticos y sesgos',
-        '00:55 · Esquema y freno a engaños',
-        '01:44 · Las 4 barreras en práctica'
+        '00:18 · Casos sintéticos y sesgos',
+        '00:48 · Esquema y freno a engaños',
+        '01:33 · Las 4 barreras en práctica'
       ]
     },
     U10: {
-      url: 'assets/video/u10.mp4?v=ruben1',
-      subtitulos: 'assets/video/u10.vtt?v=ruben2',
+      url: 'assets/video/u10.mp4?v=el1',
+      subtitulos: 'assets/video/u10.vtt?v=el1',
       poster: 'assets/video/u10-poster.jpg',
       titulo: 'Proyecto práctico inicial de integración',
-      duracion: '2 min 01 s',
+      duracion: '1 min 51 s',
       resumen: 'Seguimos el caso completo Kit organizativo para taller vecinal de lectura, de la ficha inicial a la entrega comprobada.',
       capitulos: [
         '00:00 · Unir todo lo aprendido',
-        '00:30 · Los 4 pasos del proyecto',
-        '00:37 · Esquema y kit organizativo',
-        '01:32 · Revisión y evaluación final'
+        '00:28 · Los 4 pasos del proyecto',
+        '00:35 · Esquema y kit organizativo',
+        '01:22 · Revisión y evaluación final'
       ]
     }
   };

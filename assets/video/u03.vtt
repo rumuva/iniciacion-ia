@@ -1,161 +1,161 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:03.941
+00:00:00.450 --> 00:00:02.974
 Bienvenido o bienvenida a la Unidad 3:
 
 2
-00:00:03.941 --> 00:00:08.994
+00:00:02.974 --> 00:00:06.627
 Cómo pedir bien, iniciación
 a las instrucciones claras.
 
 3
-00:00:09.444 --> 00:00:14.777
+00:00:07.077 --> 00:00:11.973
 Mucha gente busca en internet fórmulas
 secretas o listas de «prompts mágicos»
 
 4
-00:00:14.777 --> 00:00:19.625
+00:00:11.973 --> 00:00:16.425
 pensando que hace falta programar
 para sacar partido a la inteligencia
 
 5
-00:00:19.625 --> 00:00:20.387
+00:00:16.425 --> 00:00:17.124
 artificial.
 
 6
-00:00:20.387 --> 00:00:25.553
+00:00:17.124 --> 00:00:21.867
 Pero pedir bien a un asistente se parece
 muchísimo más a encargar una tarea
 
 7
-00:00:25.553 --> 00:00:30.031
+00:00:21.867 --> 00:00:25.978
 clara a un compañero nuevo que
 acaba de incorporarse a tu equipo.
 
 8
-00:00:30.481 --> 00:00:35.752
+00:00:26.428 --> 00:00:31.284
 Si le dices «prepara una nota sobre el
 curso», tendrá que inventar el tono,
 
 9
-00:00:35.752 --> 00:00:38.212
+00:00:31.284 --> 00:00:33.550
 la extensión y a quién va dirigida.
 
 10
-00:00:38.212 --> 00:00:43.297
+00:00:33.550 --> 00:00:38.234
 En cambio, si le das cuatro piezas
 sencillas, acertará casi a la primera.
 
 11
-00:00:43.297 --> 00:00:46.338
+00:00:38.234 --> 00:00:41.035
 La primera pieza es el
 contexto y el papel:
 
 12
-00:00:46.338 --> 00:00:50.015
+00:00:41.035 --> 00:00:44.423
 quién eres o desde qué
 enfoque quieres que responda,
 
 13
-00:00:50.015 --> 00:00:52.561
+00:00:44.423 --> 00:00:46.768
 y qué situación real tienes delante.
 
 14
-00:00:53.011 --> 00:00:55.516
+00:00:47.218 --> 00:00:49.311
 La segunda es la tarea concreta:
 
 15
-00:00:55.516 --> 00:01:01.464
+00:00:49.311 --> 00:00:54.282
 resumir, comparar, proponer ideas,
 estructurar pasos o redactar un borrador.
 
 16
-00:01:01.464 --> 00:01:05.307
+00:00:54.282 --> 00:00:57.493
 La tercera es el formato,
 la extensión y el tono:
 
 17
-00:01:05.307 --> 00:01:10.875
+00:00:57.493 --> 00:01:02.146
 ¿quieres tres párrafos breves, una
 tabla de cuatro columnas o una lista
 
 18
-00:01:10.875 --> 00:01:15.424
+00:01:02.146 --> 00:01:05.947
 numerada de cinco puntos en
 tono cercano pero profesional?
 
 19
-00:01:15.424 --> 00:01:19.423
+00:01:05.947 --> 00:01:09.289
 Y la cuarta pieza, que marca
 una enorme diferencia,
 
 20
-00:01:19.423 --> 00:01:22.403
+00:01:09.289 --> 00:01:11.779
 son los límites y un ejemplo sencillo.
 
 21
-00:01:22.403 --> 00:01:27.419
+00:01:11.779 --> 00:01:15.971
 Decirle explícitamente «no inventes
 cifras» o «si falta un dato,
 
 22
-00:01:27.419 --> 00:01:29.849
+00:01:15.971 --> 00:01:18.001
 indícalo» evita muchos errores.
 
 23
-00:01:29.849 --> 00:01:34.726
+00:01:18.001 --> 00:01:22.076
 Y si le enseñas un ejemplo corto
 de cómo quieres el resultado,
 
 24
-00:01:34.726 --> 00:01:39.760
+00:01:22.076 --> 00:01:26.283
 el asistente capta el estilo al
 instante sin necesidad de largas
 
 25
-00:01:39.760 --> 00:01:40.861
+00:01:26.283 --> 00:01:27.203
 explicaciones.
 
 26
-00:01:41.311 --> 00:01:46.761
+00:01:27.653 --> 00:01:32.198
 Además, recuerda que una conversación
 con la IA funciona por turnos.
 
 27
-00:01:46.761 --> 00:01:51.249
+00:01:32.198 --> 00:01:35.940
 La primera respuesta es un
 borrador, no un examen final.
 
 28
-00:01:51.249 --> 00:01:56.858
+00:01:35.940 --> 00:01:40.618
 En la demostración de esta unidad
 verás cómo partimos de una petición
 
 29
-00:01:56.858 --> 00:02:01.003
+00:01:40.618 --> 00:01:44.075
 normalita y, en solo dos
 turnos de ajuste ordenado,
 
 30
-00:02:01.003 --> 00:02:06.693
+00:01:44.075 --> 00:01:48.820
 la convertimos en una instrucción
 limpia y reutilizable para tu propia
 
 31
-00:02:06.693 --> 00:02:08.319
+00:01:48.820 --> 00:01:50.176
 biblioteca personal.
 
 32
-00:02:08.769 --> 00:02:13.185
+00:01:50.626 --> 00:01:54.853
 Practica construyendo tu plantilla
 de cuatro bloques en esta unidad y
 
 33
-00:02:13.185 --> 00:02:16.449
+00:01:54.853 --> 00:01:57.977
 comprueba cómo cambia la
 calidad de las respuestas.
 
 34
-00:02:16.449 --> 00:02:18.036
+00:01:57.977 --> 00:01:59.496
 Nos vemos en la Unidad 4.

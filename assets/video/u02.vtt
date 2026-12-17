@@ -1,162 +1,162 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:03.893
+00:00:00.450 --> 00:00:02.962
 Bienvenido o bienvenida a la Unidad 2:
 
 2
-00:00:03.893 --> 00:00:08.151
+00:00:02.962 --> 00:00:06.069
 Primeros pasos con
 asistentes conversacionales.
 
 3
-00:00:08.601 --> 00:00:13.215
+00:00:06.519 --> 00:00:11.288
 Abrir por primera vez un asistente
 conversacional suele producir la misma
 
 4
-00:00:13.215 --> 00:00:15.806
+00:00:11.288 --> 00:00:13.966
 sensación que mirar
 una página en blanco:
 
 5
-00:00:15.806 --> 00:00:20.294
+00:00:13.966 --> 00:00:18.604
 sabes que puede ayudarte, pero no
 tienes claro por dónde empezar ni qué
 
 6
-00:00:20.294 --> 00:00:22.127
+00:00:18.604 --> 00:00:20.498
 botones conviene tocar antes.
 
 7
-00:00:22.577 --> 00:00:25.684
+00:00:20.948 --> 00:00:24.148
 En esta unidad vamos a
 poner orden en la pantalla.
 
 8
-00:00:25.684 --> 00:00:30.464
+00:00:24.148 --> 00:00:29.071
 Verás que casi todos los asistentes
 gratuitos y de uso habitual comparten la
 
 9
-00:00:30.464 --> 00:00:34.301
+00:00:29.071 --> 00:00:33.022
 misma estructura: una caja central
 para escribir tu petición,
 
 10
-00:00:34.301 --> 00:00:36.943
+00:00:33.022 --> 00:00:35.743
 un botón para abrir
 una conversación nueva
 
 11
-00:00:36.943 --> 00:00:41.660
+00:00:35.743 --> 00:00:40.601
 —que es clave usar cada vez que cambias
 de tema para no mezclar contextos—,
 
 12
-00:00:41.660 --> 00:00:46.566
+00:00:40.601 --> 00:00:45.654
 un historial lateral donde recuperar
 trabajos anteriores y el menú de ajustes.
 
 13
-00:00:47.016 --> 00:00:50.005
+00:00:46.104 --> 00:00:49.031
 Antes de empezar a
 preguntar nada importante,
 
 14
-00:00:50.005 --> 00:00:53.990
+00:00:49.031 --> 00:00:52.935
 te enseñaré a revisar dos opciones
 básicas de configuración:
 
 15
-00:00:53.990 --> 00:00:58.972
+00:00:52.935 --> 00:00:57.814
 el idioma y los ajustes de privacidad
 para evitar que tus conversaciones se
 
 16
-00:00:58.972 --> 00:01:02.094
+00:00:57.814 --> 00:01:00.871
 utilicen para entrenar
 modelos si no lo deseas.
 
 17
-00:01:02.094 --> 00:01:06.266
+00:01:00.871 --> 00:01:04.957
 Después daremos el paso práctico
 más importante de esta unidad:
 
 18
-00:01:06.266 --> 00:01:08.650
+00:01:04.957 --> 00:01:07.292
 formular una consulta inicial clara.
 
 19
-00:01:08.650 --> 00:01:11.824
+00:01:07.292 --> 00:01:10.401
 Cuando escribimos «hazme
 un texto sobre ventas»,
 
 20
-00:01:11.824 --> 00:01:16.189
+00:01:10.401 --> 00:01:14.675
 el asistente adivina qué queremos
 y rellena los huecos como puede.
 
 21
-00:01:16.189 --> 00:01:19.909
+00:01:14.675 --> 00:01:18.319
 En cambio, cuando le decimos
 en una frase quién escribe,
 
 22
-00:01:19.909 --> 00:01:22.500
+00:01:18.319 --> 00:01:20.856
 para quién es y qué extensión buscamos,
 
 23
-00:01:22.500 --> 00:01:26.088
+00:01:20.856 --> 00:01:24.370
 el resultado cambia por
 completo en el primer intento.
 
 24
-00:01:26.538 --> 00:01:31.597
+00:01:24.820 --> 00:01:29.947
 Y, por último, aprenderás a no fiarte
 a ciegas de una respuesta bien
 
 25
-00:01:31.597 --> 00:01:32.341
+00:01:29.947 --> 00:01:30.701
 redactada.
 
 26
-00:01:32.341 --> 00:01:38.045
+00:01:30.701 --> 00:01:36.483
 Un asistente puede sonar completamente
 convencido mientras inventa una fecha,
 
 27
-00:01:38.045 --> 00:01:41.082
+00:01:36.483 --> 00:01:39.561
 un artículo de ley o
 un dato estadístico.
 
 28
-00:01:41.082 --> 00:01:46.798
+00:01:39.561 --> 00:01:45.354
 En la demostración guiada recorreremos
 una conversación completa de principio
 
 29
-00:01:46.798 --> 00:01:52.441
+00:01:45.354 --> 00:01:51.073
 a fin y aplicaremos una lista de cuatro
 comprobaciones rápidas para detectar
 
 30
-00:01:52.441 --> 00:01:55.039
+00:01:51.073 --> 00:01:53.706
 imprecisiones antes de copiar nada.
 
 31
-00:01:55.489 --> 00:01:57.956
+00:01:54.156 --> 00:01:56.168
 Abre el ejercicio de esta unidad,
 
 32
-00:01:57.956 --> 00:02:03.039
+00:01:56.168 --> 00:02:00.315
 prueba a iniciar un hilo limpio con
 criterio y verifica siempre cada
 
 33
-00:02:03.039 --> 00:02:03.787
+00:02:00.315 --> 00:02:00.925
 respuesta.
 
 34
-00:02:03.787 --> 00:02:05.623
+00:02:00.925 --> 00:02:02.422
 Te espero en la Unidad 3.

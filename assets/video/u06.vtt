@@ -1,141 +1,141 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:03.684
+00:00:00.450 --> 00:00:03.156
 Bienvenido o bienvenida a la Unidad 6:
 
 2
-00:00:03.684 --> 00:00:08.109
+00:00:03.156 --> 00:00:06.859
 Iniciación a la IA en hojas
 de cálculo y documentos.
 
 3
-00:00:08.559 --> 00:00:12.012
+00:00:07.309 --> 00:00:10.885
 En cuanto la gente empieza
 a usar asistentes de texto,
 
 4
-00:00:12.012 --> 00:00:16.999
+00:00:10.885 --> 00:00:16.051
 suele pedirles que sumen gastos o calculen
 porcentajes directamente dentro del
 
 5
-00:00:16.999 --> 00:00:17.319
+00:00:16.051 --> 00:00:16.382
 chat.
 
 6
-00:00:17.319 --> 00:00:19.428
+00:00:16.382 --> 00:00:18.566
 Y ahí aparece una trampa clásica:
 
 7
-00:00:19.428 --> 00:00:23.454
+00:00:18.566 --> 00:00:22.736
 los modelos de lenguaje están
 diseñados para predecir palabras,
 
 8
-00:00:23.454 --> 00:00:26.394
+00:00:22.736 --> 00:00:25.781
 no para sustituir a una
 calculadora o a Excel.
 
 9
-00:00:26.394 --> 00:00:31.247
+00:00:25.781 --> 00:00:30.807
 A veces aciertan la suma y otras veces
 fallan por unos céntimos sin avisarte.
 
 10
-00:00:31.697 --> 00:00:36.258
+00:00:31.257 --> 00:00:36.232
 Por eso en esta unidad vamos a usar la
 inteligencia artificial de la forma
 
 11
-00:00:36.258 --> 00:00:39.587
+00:00:36.232 --> 00:00:39.862
 inteligente y segura en hojas
 de cálculo y documentos.
 
 12
-00:00:39.587 --> 00:00:44.176
+00:00:39.862 --> 00:00:44.868
 Primero veremos cómo ordenar listas
 desordenadas en tablas limpias con una
 
 13
-00:00:44.176 --> 00:00:46.719
+00:00:44.868 --> 00:00:47.641
 fila por registro y
 una columna por dato,
 
 14
-00:00:46.719 --> 00:00:51.557
+00:00:47.641 --> 00:00:52.917
 sin mezclar texto y moneda en la misma
 celda para que tu hoja de cálculo pueda
 
 15
-00:00:51.557 --> 00:00:52.859
+00:00:52.917 --> 00:00:54.338
 trabajar sin errores.
 
 16
-00:00:53.309 --> 00:00:56.907
+00:00:54.788 --> 00:00:58.091
 Segundo, en lugar de pedir
 al chat que haga la cuenta,
 
 17
-00:00:56.907 --> 00:01:01.971
+00:00:58.091 --> 00:01:02.739
 le pediremos que nos escriba la fórmula
 exacta para Excel o LibreOffice Calc
 
 18
-00:01:01.971 --> 00:01:04.636
+00:01:02.739 --> 00:01:05.185
 —y que nos explique qué hace cada parte—
 
 19
-00:01:04.636 --> 00:01:09.567
+00:01:05.185 --> 00:01:09.711
 para comprobar siempre sumas, medias
 y porcentajes directamente en nuestra
 
 20
-00:01:09.567 --> 00:01:10.300
+00:01:09.711 --> 00:01:10.384
 hoja local.
 
 21
-00:01:10.300 --> 00:01:14.818
+00:01:10.384 --> 00:01:14.530
 Tercero, aprenderás a convertir
 notas sueltas de una reunión o de un
 
 22
-00:01:14.818 --> 00:01:19.601
+00:01:14.530 --> 00:01:18.920
 presupuesto en un informe claro y en
 el guion breve de una presentación,
 
 23
-00:01:19.601 --> 00:01:24.783
+00:01:18.920 --> 00:01:23.676
 asegurando que las cifras del texto
 coinciden al cien por cien con los totales
 
 24
-00:01:24.783 --> 00:01:26.045
+00:01:23.676 --> 00:01:24.835
 reales de la tabla.
 
 25
-00:01:26.495 --> 00:01:30.785
+00:01:25.285 --> 00:01:30.033
 En la demostración guiada ordenaremos
 una lista ficticia de gastos de un
 
 26
-00:01:30.785 --> 00:01:35.314
+00:01:30.033 --> 00:01:35.045
 taller de barrio, aplicaremos fórmulas
 verificadas y prepararemos su resumen
 
 27
-00:01:35.314 --> 00:01:36.565
+00:01:35.045 --> 00:01:36.430
 final sin descuadres.
 
 28
-00:01:37.015 --> 00:01:41.561
+00:01:36.880 --> 00:01:40.479
 Recuerda siempre: la IA te
 ayuda a estructurar y redactar;
 
 29
-00:01:41.561 --> 00:01:44.696
+00:01:40.479 --> 00:01:42.961
 la hoja de cálculo verifica cada número.
 
 30
-00:01:44.696 --> 00:01:46.636
+00:01:42.961 --> 00:01:44.496
 Nos vemos en la Unidad 7.
